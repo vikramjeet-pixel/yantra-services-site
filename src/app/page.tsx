@@ -66,7 +66,7 @@ export default function Home() {
             running <span className="text-amber-600">itself.</span>
           </h1>
           <p className={`mt-7 max-w-2xl text-xl leading-relaxed sm:text-2xl ${MUTED}`} data-reveal>
-            {brand.name} builds {brand.tagline.charAt(0).toLowerCase() + brand.tagline.slice(1)} Voice
+            {brand.name} builds {brand.tagline} Voice
             agents that answer every call, WhatsApp agents that take orders, and automations that delete
             the manual work — for businesses anywhere in the world.
           </p>
