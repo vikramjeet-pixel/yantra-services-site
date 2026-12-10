@@ -86,7 +86,7 @@ body {
   }
 }
 .reviews-scroll-left {
-  animation: reviews-left 38s linear infinite;
+  animation: reviews-left 55s linear infinite;
   will-change: transform;
 }
 .reviews-scroll-left:hover {
@@ -101,7 +101,7 @@ body {
   }
 }
 .reviews-scroll-right {
-  animation: reviews-right 44s linear infinite;
+  animation: reviews-right 65s linear infinite;
   will-change: transform;
 }
 .reviews-scroll-right:hover {
