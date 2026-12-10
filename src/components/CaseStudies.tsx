@@ -57,7 +57,7 @@ export default function CaseStudies() {
               <button
                 onClick={() => setActive(i)}
                 aria-expanded={open}
-                className="relative flex w-full items-center justify-between gap-4 px-6 py-5 text-left lg:h-full lg:flex-col lg:items-start lg:justify-between lg:px-7 lg:py-7"
+                className="relative flex w-full items-center justify-between gap-4 px-6 py-5 text-left lg:absolute lg:inset-x-0 lg:top-0 lg:px-7 lg:py-7"
               >
                 <span className="font-mono text-[11px] font-bold uppercase tracking-[0.24em] text-white/70">
                   {c.label}
