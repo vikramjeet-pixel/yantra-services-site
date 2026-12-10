@@ -82,9 +82,15 @@ If the env vars are ever removed, leads fall back to server logs only
    Database → `demoRequests` — your test lead should be there with
    `status: "new"`.
 
-### Optional: webhook notification
+### Lead email notifications (live)
 
-To also get pinged on every lead, set:
+`LEAD_WEBHOOK_URL` is set in Vercel and points at the Google Apps Script
+web app **"Yantra lead notifications"** (script.google.com, Vikramjeet's
+account), which emails every new lead to him with reply-to set to the
+lead's email. The webhook URL carries a private token query parameter —
+keep it in Vercel env vars only, never in this repo.
+
+To point notifications somewhere else, set:
 
 ```
 LEAD_WEBHOOK_URL=https://your-webhook-url
