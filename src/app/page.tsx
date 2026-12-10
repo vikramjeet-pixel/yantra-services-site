@@ -34,10 +34,14 @@ function PrimaryCta({ children }: { children: React.ReactNode }) {
 
 function LogoMark() {
   return (
-    <span className="flex items-end gap-[3px]" aria-hidden="true">
-      <span className="h-5 w-[5px] rounded-[1px] bg-white" />
-      <span className="h-3.5 w-[5px] rounded-[1px] bg-white/70" />
-      <span className="h-6 w-[5px] rounded-[1px] bg-gradient-to-t from-orange-500 via-pink-500 to-indigo-500" />
+    <span
+      className="relative flex h-11 w-11 shrink-0 items-end justify-center gap-[3.5px] overflow-hidden rounded-[10px] border border-white/12 bg-black/60 pb-[9px] shadow-[0_0_24px_rgba(139,92,246,0.25)]"
+      aria-hidden="true"
+    >
+      <span className="pointer-events-none absolute inset-0 bg-gradient-to-tr from-indigo-500/15 via-transparent to-orange-500/15" />
+      <span className="relative h-[17px] w-[5px] rounded-[1.5px] bg-white" />
+      <span className="relative h-[11px] w-[5px] rounded-[1.5px] bg-white/50" />
+      <span className="relative h-[24px] w-[5px] rounded-[1.5px] bg-gradient-to-t from-orange-500 via-pink-500 to-indigo-500" />
     </span>
   );
 }
@@ -680,12 +684,15 @@ export default function Home() {
       <footer className="relative overflow-hidden border-t border-white/[0.08]">
         <div className="mx-auto grid max-w-[1600px] gap-14 px-6 py-14 sm:px-12 lg:grid-cols-2 lg:px-24">
           <div>
-            <p className="font-serif text-4xl italic text-white">
+            <div className="flex items-center gap-4">
+              <LogoMark />
+              <p className="font-serif text-4xl italic text-white">
               {brand.name.toLowerCase()}
               <span className="ml-3 align-middle font-mono text-xs not-italic uppercase tracking-[0.2em] text-white/45">
                 /ˈjʌn.trə/ · noun
               </span>
-            </p>
+              </p>
+            </div>
             <ol className="mt-6 max-w-md list-decimal space-y-2 pl-5 leading-relaxed text-white/55">
               <li>A machine, an instrument, a device that does the work.</li>
               <li>
