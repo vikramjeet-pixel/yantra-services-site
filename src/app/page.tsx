@@ -141,7 +141,7 @@ export default function Home() {
           <div className="absolute inset-0 bg-gradient-to-r from-[#030304]/85 via-[#030304]/25 to-transparent" />
           <div className="absolute inset-x-0 bottom-0 h-44 bg-gradient-to-t from-[#030304] to-transparent" />
         </div>
-        <div className="relative mx-auto w-full max-w-[1600px] px-6 pb-28 pt-40 sm:px-12 lg:px-24">
+        <div className="relative mx-auto w-full max-w-[1600px] px-6 pb-20 pt-36 sm:px-12 lg:px-24">
           <p
             className="flex items-center gap-3 font-mono text-xs uppercase tracking-[0.22em] text-white/55"
             data-reveal
@@ -183,8 +183,8 @@ export default function Home() {
       </section>
 
       {/* ---------- Live operations + stats ---------- */}
-      <section className="relative mx-auto max-w-[1600px] px-6 py-24 sm:px-12 lg:px-24 lg:py-32">
-        <div className="grid items-center gap-14 lg:grid-cols-2">
+      <section className="relative mx-auto max-w-[1600px] px-6 py-16 sm:px-12 lg:px-24 lg:py-24">
+        <div className="grid items-center gap-10 lg:grid-cols-2">
           <div>
             <Eyebrow>Live Operations</Eyebrow>
             <h2 className={`${H2} mt-6`} data-reveal>
@@ -197,7 +197,7 @@ export default function Home() {
               data synced, suppliers chased, follow-ups sent. This is what runs in the background
               while you run the business.
             </p>
-            <dl className="mt-12 grid grid-cols-2 gap-x-8 gap-y-10">
+            <dl className="mt-10 grid grid-cols-2 gap-x-5 gap-y-8 sm:gap-x-8">
               {[
                 ["24/7", "Calls & Messages Answered"],
                 ["3 Languages", "English · Hindi · Punjabi"],
@@ -205,7 +205,7 @@ export default function Home() {
                 ["Worldwide", "Built In Birmingham, UK"],
               ].map(([v, l]) => (
                 <div key={l} data-reveal>
-                  <dd className="whitespace-nowrap text-3xl font-medium tracking-tight text-white sm:text-4xl">
+                  <dd className="text-[1.65rem] font-medium leading-tight tracking-tight text-white sm:text-4xl">
                     {v}
                   </dd>
                   <dt className="mt-2 border-t border-dotted border-white/20 pt-2.5 font-mono text-[11px] uppercase tracking-[0.18em] text-white/45">
@@ -222,12 +222,12 @@ export default function Home() {
       </section>
 
       {/* ---------- The problem ---------- */}
-      <section className="relative mx-auto max-w-[1600px] px-6 py-24 sm:px-12 lg:px-24 lg:py-32">
+      <section className="relative mx-auto max-w-[1600px] px-6 py-16 sm:px-12 lg:px-24 lg:py-24">
         <Eyebrow>The Problem</Eyebrow>
         <h2 className={`${H2} mt-6 max-w-3xl`} data-reveal>
           You&apos;re Losing Money In The Gaps.
         </h2>
-        <div className="mt-16 grid gap-4 md:grid-cols-3">
+        <div className="mt-10 grid gap-4 md:grid-cols-3">
           {[
             {
               title: "Missed Calls",
@@ -251,7 +251,7 @@ export default function Home() {
           ))}
         </div>
 
-        <div className="mt-24 grid gap-10 lg:grid-cols-[1fr_1.4fr]">
+        <div className="mt-14 grid gap-10 lg:grid-cols-[1fr_1.4fr]">
           <div>
             <Eyebrow>One Ordinary Day, Before</Eyebrow>
             <p className="mt-6 max-w-md text-3xl font-medium leading-snug tracking-tight text-white" data-reveal>
@@ -275,7 +275,7 @@ export default function Home() {
       </section>
 
       {/* ---------- Reveal ---------- */}
-      <section className="relative overflow-hidden py-32 lg:py-44">
+      <section className="relative overflow-hidden py-20 lg:py-28">
         <div className="absolute inset-0 opacity-80" aria-hidden="true">
           <AsciiCanvas className="h-full w-full" />
           <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_0%,#030304_78%)]" />
@@ -299,14 +299,14 @@ export default function Home() {
       </section>
 
       {/* ---------- Services ---------- */}
-      <section id="services" className="relative mx-auto max-w-[1600px] scroll-mt-28 px-6 py-24 sm:px-12 lg:px-24 lg:py-32">
+      <section id="services" className="relative mx-auto max-w-[1600px] scroll-mt-28 px-6 py-16 sm:px-12 lg:px-24 lg:py-24">
         <div className="text-center">
           <Eyebrow>What We Build</Eyebrow>
           <h2 className={`${H2} mx-auto mt-6 max-w-3xl`} data-reveal>
             Six Ways Your Business Runs Itself.
           </h2>
         </div>
-        <div className="mt-16 grid gap-4 lg:grid-cols-2">
+        <div className="mt-10 grid gap-4 lg:grid-cols-2">
           {services.map((s) => (
             <article key={s.id} data-reveal className={`${CARD} group p-8 sm:p-10`}>
               <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-indigo-500/60 via-pink-500/60 to-orange-500/60 opacity-60 transition group-hover:opacity-100" aria-hidden="true" />
@@ -341,7 +341,7 @@ export default function Home() {
       </section>
 
       {/* ---------- Use cases ---------- */}
-      <section id="use-cases" className="relative mx-auto max-w-[1600px] scroll-mt-28 px-6 py-24 sm:px-12 lg:px-24 lg:py-32">
+      <section id="use-cases" className="relative mx-auto max-w-[1600px] scroll-mt-28 px-6 py-16 sm:px-12 lg:px-24 lg:py-24">
         <Eyebrow>Use Cases</Eyebrow>
         <h2 className={`${H2} mt-6 max-w-3xl`} data-reveal>
           Built For Businesses Like Yours.
@@ -350,13 +350,13 @@ export default function Home() {
           Supermarkets in Birmingham, restaurants in London, salons in Toronto, wholesalers in
           Dubai — the leaks are the same everywhere. So is the fix.
         </p>
-        <div className="mt-14" data-reveal>
+        <div className="mt-10" data-reveal>
           <UseCases />
         </div>
       </section>
 
       {/* ---------- Case studies ---------- */}
-      <section id="case-studies" className="relative mx-auto max-w-[1600px] scroll-mt-28 px-6 py-24 sm:px-12 lg:px-24 lg:py-32">
+      <section id="case-studies" className="relative mx-auto max-w-[1600px] scroll-mt-28 px-6 py-16 sm:px-12 lg:px-24 lg:py-24">
         <div className="text-center">
           <Eyebrow>Case Studies</Eyebrow>
           <h2 className={`${H2} mx-auto mt-6 max-w-3xl`} data-reveal>
@@ -372,7 +372,7 @@ export default function Home() {
       </section>
 
       {/* ---------- Reviews marquee ---------- */}
-      <section className="relative overflow-hidden py-24 lg:py-32">
+      <section className="relative overflow-hidden py-16 lg:py-24">
         <div className="mx-auto max-w-[1600px] px-6 text-center sm:px-12">
           <Eyebrow>What Owners Say</Eyebrow>
           <h2 className={`${H2} mx-auto mt-6 max-w-3xl`} data-reveal>
@@ -380,7 +380,7 @@ export default function Home() {
           </h2>
         </div>
         <div
-          className="mt-16 overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_8%,black_92%,transparent)]"
+          className="mt-10 overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_8%,black_92%,transparent)]"
           data-reveal
         >
           <div className="animate-marquee flex w-max gap-4 pr-4">
@@ -434,7 +434,7 @@ export default function Home() {
                 Same Business. Same Team. No Leaks.
               </h2>
             </div>
-            <div className="mt-14 grid gap-4 lg:grid-cols-2">
+            <div className="mt-10 grid gap-4 lg:grid-cols-2">
               {[
                 {
                   label: "Calls Answered",
@@ -509,7 +509,7 @@ export default function Home() {
       </section>
 
       {/* ---------- Real builds ---------- */}
-      <section id="builds" className="relative mx-auto max-w-[1600px] scroll-mt-28 px-6 py-24 sm:px-12 lg:px-24 lg:py-32">
+      <section id="builds" className="relative mx-auto max-w-[1600px] scroll-mt-28 px-6 py-16 sm:px-12 lg:px-24 lg:py-24">
         <Eyebrow>Real Builds</Eyebrow>
         <h2 className={`${H2} mt-6 max-w-3xl`} data-reveal>
           Not Slides. Systems In Daily Use.
@@ -517,7 +517,7 @@ export default function Home() {
         <p className={`mt-6 max-w-2xl text-lg ${MUTED}`} data-reveal>
           Built for a UK supermarket group and used by real teams every day.
         </p>
-        <div className="mt-16 grid gap-4 sm:grid-cols-2">
+        <div className="mt-10 grid gap-4 sm:grid-cols-2">
           {builds.map((b) => (
             <article key={b.title} data-reveal className={`${CARD} p-8 sm:p-10`}>
               <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-indigo-500/60 via-pink-500/60 to-orange-500/60" aria-hidden="true" />
@@ -555,7 +555,7 @@ export default function Home() {
           </div>
         </div>
 
-        <div className="mt-24 grid gap-10 lg:grid-cols-[1fr_1.4fr]">
+        <div className="mt-14 grid gap-10 lg:grid-cols-[1fr_1.4fr]">
           <div>
             <Eyebrow>The Same Day, After</Eyebrow>
             <p className="mt-6 max-w-md text-3xl font-medium leading-snug tracking-tight text-white" data-reveal>
@@ -582,14 +582,14 @@ export default function Home() {
       </section>
 
       {/* ---------- Process ---------- */}
-      <section id="process" className="relative mx-auto max-w-[1600px] scroll-mt-28 px-6 py-24 sm:px-12 lg:px-24 lg:py-32">
+      <section id="process" className="relative mx-auto max-w-[1600px] scroll-mt-28 px-6 py-16 sm:px-12 lg:px-24 lg:py-24">
         <div className="text-center">
           <Eyebrow>How It Works</Eyebrow>
           <h2 className={`${H2} mx-auto mt-6 max-w-3xl`} data-reveal>
             Set Up In Four Steps.
           </h2>
         </div>
-        <div className="mt-16 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {processSteps.map((p) => (
             <article key={p.step} data-reveal className={`${CARD} p-8`}>
               <p className="font-mono text-sm text-white/40">{p.step}</p>
@@ -601,14 +601,14 @@ export default function Home() {
       </section>
 
       {/* ---------- FAQ ---------- */}
-      <section id="faq" className="relative mx-auto max-w-[1600px] scroll-mt-28 px-6 py-24 sm:px-12 lg:px-24 lg:py-32">
+      <section id="faq" className="relative mx-auto max-w-[1600px] scroll-mt-28 px-6 py-16 sm:px-12 lg:px-24 lg:py-24">
         <div className="text-center">
           <Eyebrow>Frequently Asked Questions</Eyebrow>
           <h2 className={`${H2} mx-auto mt-6 max-w-3xl`} data-reveal>
             Answered Straight.
           </h2>
         </div>
-        <div className="mt-16 grid gap-4 md:grid-cols-2 xl:grid-cols-3">
+        <div className="mt-10 grid gap-4 md:grid-cols-2 xl:grid-cols-3">
           {faqs.map((f, i) => (
             <details
               key={f.q}
@@ -633,8 +633,8 @@ export default function Home() {
       </section>
 
       {/* ---------- Final CTA + form ---------- */}
-      <section id="demo" className="relative scroll-mt-28 px-4 pb-28 pt-10 sm:px-8 lg:px-14">
-        <div className="relative overflow-hidden rounded-2xl border border-white/10 px-6 py-20 sm:px-12 lg:py-28">
+      <section id="demo" className="relative scroll-mt-28 px-4 pb-16 pt-6 sm:px-8 lg:px-14">
+        <div className="relative overflow-hidden rounded-2xl border border-white/10 px-6 py-14 sm:px-12 lg:py-20">
           <div className="absolute inset-0" aria-hidden="true">
             <AsciiCanvas className="h-full w-full" />
             <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(3,3,4,0.25)_0%,#030304_82%)]" />
@@ -656,7 +656,7 @@ export default function Home() {
             </div>
             <div
               data-reveal
-              className="mt-14 rounded-xl border border-white/12 bg-black/70 p-7 backdrop-blur-xl sm:p-10"
+              className="mt-10 rounded-xl border border-white/12 bg-black/70 p-7 backdrop-blur-xl sm:p-10"
             >
               <DemoForm />
             </div>
@@ -666,7 +666,7 @@ export default function Home() {
 
       {/* ---------- Footer ---------- */}
       <footer className="relative overflow-hidden border-t border-white/[0.08]">
-        <div className="mx-auto grid max-w-[1600px] gap-14 px-6 py-20 sm:px-12 lg:grid-cols-2 lg:px-24">
+        <div className="mx-auto grid max-w-[1600px] gap-14 px-6 py-14 sm:px-12 lg:grid-cols-2 lg:px-24">
           <div>
             <p className="font-serif text-4xl italic text-white">
               {brand.name.toLowerCase()}
