@@ -8,7 +8,7 @@ document AI, and internal systems. Worldwide audience, no pricing, one CTA:
 ## Stack
 
 - Next.js (App Router) + TypeScript
-- Firebase / Google Cloud for database + APIs (Cloud Firestore via Firebase Admin SDK)
+- Firebase / Google Cloud for database + APIs (Cloud Firestore via REST API, create-only security rules)
 - Tailwind CSS v4
 - GSAP ScrollTrigger scroll reveals + original canvas ASCII motif
 - Space Grotesk (display) + Inter (body) via `next/font`
@@ -31,9 +31,9 @@ Also update `NEXT_PUBLIC_SITE_URL` if the domain changes.
 
 The form posts to `POST /api/demo` with server-side validation and a honeypot.
 Each valid lead is stored in **Cloud Firestore** (Firebase / Google Cloud),
-collection `demoRequests`, using the Firebase Admin SDK on the server.
+collection `demoRequests`, via the Firestore REST API from the server.
 
-**Until the three Firebase env vars below are set, leads are only written to
+**Until the two Firebase env vars below are set, leads are only written to
 the server logs (Vercel → Project → Logs) and the API returns
 `delivered:false` — they will not be saved.**
 
@@ -41,25 +41,29 @@ the server logs (Vercel → Project → Logs) and the API returns
 
 1. Go to the [Firebase console](https://console.firebase.google.com/) and
    **Create a project** (e.g. `yantra-services`). Google Analytics is optional.
+   Stay on the free Spark plan.
 2. In the project, open **Build → Firestore Database → Create database**.
-   Pick a location near your customers (e.g. `eur3` / London) and start in
-   **production mode**. Leave the security rules locked — the server uses the
-   Admin SDK, which bypasses rules, and no browser/client access is needed.
-3. Open **Project settings (gear icon) → Service accounts** tab.
-4. Click **Generate new private key → Generate key**. A JSON file downloads.
-   Keep it private — never commit it to GitHub.
-5. In Vercel → Project → Settings → Environment Variables, add these three
-   values from that JSON file:
+   Pick a location near your customers (e.g. `europe-west2` / London) and
+   start in **production mode**.
+3. Open **Firestore Database → Rules** and publish create-only validated
+   rules for the `demoRequests` collection: allow `create` only when the
+   document has exactly the fields `name, email, company, service, message,
+   receivedAt, source, status, createdAt` with the same size limits the API
+   enforces, `source == "website-demo-form"` and `status == "new"`;
+   deny all reads, updates and deletes, and deny everything else.
+   Leads are then readable only in the Firebase console.
+4. Open **Project settings → General → Your apps → Add app → Web**
+   (nickname e.g. `Yantra website`; no Firebase Hosting needed) and copy
+   the web config values.
+5. In Vercel → Project → Settings → Environment Variables, add:
 
    ```
-   FIREBASE_PROJECT_ID=<project_id from the JSON>
-   FIREBASE_CLIENT_EMAIL=<client_email from the JSON>
-   FIREBASE_PRIVATE_KEY=<private_key from the JSON, pasted as-is with its \n escapes>
+   FIREBASE_PROJECT_ID=<projectId from the web config>
+   FIREBASE_API_KEY=<apiKey from the web config>
    ```
 
-   Paste the private key exactly as it appears in the JSON (including the
-   `\n` sequences and the BEGIN/END lines) — the code converts `\n` back to
-   real newlines. If Vercel's UI strips the quotes, that's fine.
+   The API key is a public identifier, not a secret — protection comes
+   from the Firestore rules above. No private key is used anywhere.
 6. Also set:
 
    ```

@@ -1,6 +1,5 @@
 import { NextResponse } from "next/server";
-import { FieldValue } from "firebase-admin/firestore";
-import { getDb } from "@/lib/firebase-admin";
+import { isFirestoreConfigured, saveDemoLead } from "@/lib/firestore";
 
 export const runtime = "nodejs";
 
@@ -14,9 +13,8 @@ function clean(value: unknown, max = 2000): string {
  * Demo-request lead capture.
  *
  * Primary store: Cloud Firestore (Firebase / Google Cloud), collection
- * `demoRequests`, written server-side with the Firebase Admin SDK.
- * Configure FIREBASE_PROJECT_ID + FIREBASE_CLIENT_EMAIL +
- * FIREBASE_PRIVATE_KEY (see README).
+ * `demoRequests`, written server-side via the Firestore REST API.
+ * Configure FIREBASE_PROJECT_ID + FIREBASE_API_KEY (see README).
  *
  * Optional extra: LEAD_WEBHOOK_URL POSTs the same lead JSON to any
  * webhook (n8n / Zapier / Make) as a notification hook.
@@ -59,14 +57,9 @@ export async function POST(req: Request) {
   const errors: string[] = [];
 
   // Primary store: Cloud Firestore.
-  const db = getDb();
-  if (db) {
+  if (isFirestoreConfigured()) {
     try {
-      await db.collection("demoRequests").add({
-        ...lead,
-        createdAt: FieldValue.serverTimestamp(),
-        status: "new",
-      });
+      await saveDemoLead(lead);
       delivered = true;
     } catch (err) {
       errors.push(`firestore:${err instanceof Error ? err.message : "write-failed"}`);
