@@ -31,8 +31,14 @@ export default function ScrollFx() {
 
     // Scroll progress bar
     const bar = document.getElementById("scroll-progress");
-    const onScroll = ({ progress }: { progress: number }) => {
-      if (bar) bar.style.transform = `scaleX(${progress})`;
+    const onScroll = (e: { progress?: number; scroll?: number; limit?: number }) => {
+      const progress =
+        typeof e.progress === "number" && e.progress > 0
+          ? e.progress
+          : e.limit
+            ? (e.scroll ?? 0) / e.limit
+            : 0;
+      if (bar) bar.style.transform = `scaleX(${Math.min(1, Math.max(0, progress))})`;
     };
     lenis.on("scroll", onScroll);
 
@@ -64,7 +70,13 @@ export default function ScrollFx() {
           });
           node.parentNode?.replaceChild(frag, node);
         } else if (node.nodeType === Node.ELEMENT_NODE && (node as Element).tagName !== "BR") {
-          Array.from(node.childNodes).forEach(walk);
+          const el = node as HTMLElement;
+          if (el.classList.contains("text-sunset")) {
+            // Gradient-clipped text must stay whole or it renders invisible.
+            el.classList.add("split-word");
+          } else {
+            Array.from(node.childNodes).forEach(walk);
+          }
         }
       };
       Array.from(el.childNodes).forEach(walk);

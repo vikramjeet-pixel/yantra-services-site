@@ -93,7 +93,7 @@ export default function Home() {
       <ScrollFx />
       <div
         id="scroll-progress"
-        className="fixed inset-x-0 top-0 z-[60] h-[3px] origin-left scale-x-0 bg-gradient-to-r from-indigo-500 via-pink-500 to-orange-500"
+        className="fixed inset-x-0 top-0 z-[60] h-[3px] origin-left bg-gradient-to-r from-indigo-500 via-pink-500 to-orange-500" style={{ transform: "scaleX(0)" }}
         aria-hidden="true"
       />
 
@@ -389,8 +389,8 @@ export default function Home() {
           data-reveal
         >
           {[
-            { row: REVIEWS, cls: "animate-marquee" },
-            { row: [...REVIEWS].reverse(), cls: "animate-marquee-reverse" },
+            { row: REVIEWS, cls: "reviews-scroll-left" },
+            { row: [...REVIEWS].reverse(), cls: "reviews-scroll-right" },
           ].map(({ row, cls }) => (
             <div key={cls} className="overflow-hidden">
               <div className={`${cls} flex w-max gap-4 pr-4`}>
