@@ -9,7 +9,7 @@ import { beforeAfter, builds, dayAfter, dayBefore, faqs, processSteps, services 
 
 const MUTED = "text-white/55";
 const CARD =
-  "relative overflow-hidden rounded-xl border border-white/10 bg-[#0a0a0d] transition duration-500 hover:border-white/20";
+  "spotlight relative overflow-hidden rounded-xl border border-white/10 bg-[#0a0a0d] transition duration-500 hover:border-white/20";
 const H2 = "text-4xl font-medium leading-[1.04] tracking-[-0.02em] text-white sm:text-6xl";
 
 function Eyebrow({ children }: { children: React.ReactNode }) {
@@ -91,6 +91,11 @@ export default function Home() {
   return (
     <main className="overflow-x-clip bg-[#030304] text-white">
       <ScrollFx />
+      <div
+        id="scroll-progress"
+        className="fixed inset-x-0 top-0 z-[60] h-[3px] origin-left scale-x-0 bg-gradient-to-r from-indigo-500 via-pink-500 to-orange-500"
+        aria-hidden="true"
+      />
 
       {/* ---------- Floating nav ---------- */}
       <header className="fixed inset-x-3 top-3 z-50 sm:inset-x-4 sm:top-4">
@@ -151,7 +156,7 @@ export default function Home() {
           </p>
           <h1
             className="mt-8 max-w-5xl text-[3.2rem] font-medium leading-[1.0] tracking-[-0.025em] text-white sm:text-7xl lg:text-[6.5rem]"
-            data-reveal
+            data-split
           >
             Your Business,
             <br />
@@ -187,7 +192,7 @@ export default function Home() {
         <div className="grid items-center gap-10 lg:grid-cols-2">
           <div>
             <Eyebrow>Live Operations</Eyebrow>
-            <h2 className={`${H2} mt-6`} data-reveal>
+            <h2 className={`${H2} mt-6`} data-split>
               Watch The Work
               <br />
               Happen Without You.
@@ -224,7 +229,7 @@ export default function Home() {
       {/* ---------- The problem ---------- */}
       <section className="relative mx-auto max-w-[1600px] px-6 py-16 sm:px-12 lg:px-24 lg:py-24">
         <Eyebrow>The Problem</Eyebrow>
-        <h2 className={`${H2} mt-6 max-w-3xl`} data-reveal>
+        <h2 className={`${H2} mt-6 max-w-3xl`} data-split>
           You&apos;re Losing Money In The Gaps.
         </h2>
         <div className="mt-10 grid gap-4 md:grid-cols-3">
@@ -302,7 +307,7 @@ export default function Home() {
       <section id="services" className="relative mx-auto max-w-[1600px] scroll-mt-28 px-6 py-16 sm:px-12 lg:px-24 lg:py-24">
         <div className="text-center">
           <Eyebrow>What We Build</Eyebrow>
-          <h2 className={`${H2} mx-auto mt-6 max-w-3xl`} data-reveal>
+          <h2 className={`${H2} mx-auto mt-6 max-w-3xl`} data-split>
             Six Ways Your Business Runs Itself.
           </h2>
         </div>
@@ -343,7 +348,7 @@ export default function Home() {
       {/* ---------- Use cases ---------- */}
       <section id="use-cases" className="relative mx-auto max-w-[1600px] scroll-mt-28 px-6 py-16 sm:px-12 lg:px-24 lg:py-24">
         <Eyebrow>Use Cases</Eyebrow>
-        <h2 className={`${H2} mt-6 max-w-3xl`} data-reveal>
+        <h2 className={`${H2} mt-6 max-w-3xl`} data-split>
           Built For Businesses Like Yours.
         </h2>
         <p className={`mt-6 max-w-2xl text-lg ${MUTED}`} data-reveal>
@@ -359,7 +364,7 @@ export default function Home() {
       <section id="case-studies" className="relative mx-auto max-w-[1600px] scroll-mt-28 px-6 py-16 sm:px-12 lg:px-24 lg:py-24">
         <div className="text-center">
           <Eyebrow>Case Studies</Eyebrow>
-          <h2 className={`${H2} mx-auto mt-6 max-w-3xl`} data-reveal>
+          <h2 className={`${H2} mx-auto mt-6 max-w-3xl`} data-split>
             Growth, Plug By Plug.
           </h2>
           <p className={`mx-auto mt-6 max-w-2xl text-lg ${MUTED}`} data-reveal>
@@ -375,43 +380,50 @@ export default function Home() {
       <section className="relative overflow-hidden py-16 lg:py-24">
         <div className="mx-auto max-w-[1600px] px-6 text-center sm:px-12">
           <Eyebrow>What Owners Say</Eyebrow>
-          <h2 className={`${H2} mx-auto mt-6 max-w-3xl`} data-reveal>
+          <h2 className={`${H2} mx-auto mt-6 max-w-3xl`} data-split>
             The Sound Of Leaks Closing.
           </h2>
         </div>
         <div
-          className="mt-10 overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_8%,black_92%,transparent)]"
+          className="mt-10 space-y-4 overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_8%,black_92%,transparent)]"
           data-reveal
         >
-          <div className="animate-marquee flex w-max gap-4 pr-4">
-            {[...REVIEWS, ...REVIEWS].map((r, i) => (
-              <figure
-                key={i}
-                className={`w-[340px] shrink-0 rounded-xl border border-white/10 p-7 sm:w-[440px] ${r.tint}`}
-              >
-                <div className="flex items-center gap-3.5">
-                  <span
-                    className="flex h-11 w-11 items-center justify-center rounded-full bg-gradient-to-br from-indigo-500 via-pink-500 to-orange-500 font-mono text-sm font-bold text-white"
-                    aria-hidden="true"
+          {[
+            { row: REVIEWS, cls: "animate-marquee" },
+            { row: [...REVIEWS].reverse(), cls: "animate-marquee-reverse" },
+          ].map(({ row, cls }) => (
+            <div key={cls} className="overflow-hidden">
+              <div className={`${cls} flex w-max gap-4 pr-4`}>
+                {[...row, ...row].map((r, i) => (
+                  <figure
+                    key={i}
+                    className={`spotlight w-[320px] shrink-0 rounded-xl border border-white/10 p-6 transition hover:border-white/25 sm:w-[420px] sm:p-7 ${r.tint}`}
                   >
-                    {r.role.charAt(0)}
-                  </span>
-                  <figcaption>
-                    <p className="font-medium text-white">{r.role}</p>
-                    <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-white/45">
-                      {r.place}
-                    </p>
-                  </figcaption>
-                  <span className="ml-auto font-mono text-sm text-white/35" aria-hidden="true">
-                    ★★★★★
-                  </span>
-                </div>
-                <blockquote className="mt-5 text-lg leading-relaxed text-white/80">
-                  “{r.quote}”
-                </blockquote>
-              </figure>
-            ))}
-          </div>
+                    <div className="flex items-center gap-3.5">
+                      <span
+                        className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-indigo-500 via-pink-500 to-orange-500 font-mono text-sm font-bold text-white"
+                        aria-hidden="true"
+                      >
+                        {r.role.charAt(0)}
+                      </span>
+                      <figcaption className="min-w-0">
+                        <p className="truncate font-medium text-white">{r.role}</p>
+                        <p className="truncate font-mono text-[11px] uppercase tracking-[0.16em] text-white/45">
+                          {r.place}
+                        </p>
+                      </figcaption>
+                      <span className="text-sunset ml-auto shrink-0 font-mono text-sm" aria-hidden="true">
+                        ★★★★★
+                      </span>
+                    </div>
+                    <blockquote className="mt-5 text-[17px] leading-relaxed text-white/80">
+                      “{r.quote}”
+                    </blockquote>
+                  </figure>
+                ))}
+              </div>
+            </div>
+          ))}
         </div>
         <p className="mx-auto mt-8 max-w-[1600px] px-6 text-center text-sm text-white/40 sm:px-12">
           Example scenarios, shown the way owners describe the change — real client reviews replace
@@ -430,7 +442,7 @@ export default function Home() {
           <div className="relative">
             <div className="text-center">
               <Eyebrow>Before / After</Eyebrow>
-              <h2 className={`${H2} mx-auto mt-6 max-w-3xl`} data-reveal>
+              <h2 className={`${H2} mx-auto mt-6 max-w-3xl`} data-split>
                 Same Business. Same Team. No Leaks.
               </h2>
             </div>
@@ -511,7 +523,7 @@ export default function Home() {
       {/* ---------- Real builds ---------- */}
       <section id="builds" className="relative mx-auto max-w-[1600px] scroll-mt-28 px-6 py-16 sm:px-12 lg:px-24 lg:py-24">
         <Eyebrow>Real Builds</Eyebrow>
-        <h2 className={`${H2} mt-6 max-w-3xl`} data-reveal>
+        <h2 className={`${H2} mt-6 max-w-3xl`} data-split>
           Not Slides. Systems In Daily Use.
         </h2>
         <p className={`mt-6 max-w-2xl text-lg ${MUTED}`} data-reveal>
@@ -585,7 +597,7 @@ export default function Home() {
       <section id="process" className="relative mx-auto max-w-[1600px] scroll-mt-28 px-6 py-16 sm:px-12 lg:px-24 lg:py-24">
         <div className="text-center">
           <Eyebrow>How It Works</Eyebrow>
-          <h2 className={`${H2} mx-auto mt-6 max-w-3xl`} data-reveal>
+          <h2 className={`${H2} mx-auto mt-6 max-w-3xl`} data-split>
             Set Up In Four Steps.
           </h2>
         </div>
@@ -604,7 +616,7 @@ export default function Home() {
       <section id="faq" className="relative mx-auto max-w-[1600px] scroll-mt-28 px-6 py-16 sm:px-12 lg:px-24 lg:py-24">
         <div className="text-center">
           <Eyebrow>Frequently Asked Questions</Eyebrow>
-          <h2 className={`${H2} mx-auto mt-6 max-w-3xl`} data-reveal>
+          <h2 className={`${H2} mx-auto mt-6 max-w-3xl`} data-split>
             Answered Straight.
           </h2>
         </div>
@@ -644,7 +656,7 @@ export default function Home() {
               <p className="font-mono text-xs uppercase tracking-[0.3em] text-white/60" data-reveal>
                 ( Let&apos;s Talk )
               </p>
-              <h2 className={`${H2} mt-7`} data-reveal>
+              <h2 className={`${H2} mt-7`} data-split>
                 Put One Problem
                 <br />
                 On <span className="text-sunset">Autopilot.</span>

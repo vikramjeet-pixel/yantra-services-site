@@ -29,6 +29,62 @@ export default function ScrollFx() {
     };
     document.addEventListener("click", onClick);
 
+    // Scroll progress bar
+    const bar = document.getElementById("scroll-progress");
+    const onScroll = ({ progress }: { progress: number }) => {
+      if (bar) bar.style.transform = `scaleX(${progress})`;
+    };
+    lenis.on("scroll", onScroll);
+
+    // Card spotlight follows the mouse
+    const onMove = (e: PointerEvent) => {
+      const card = (e.target as HTMLElement).closest<HTMLElement>(".spotlight");
+      if (!card) return;
+      const r = card.getBoundingClientRect();
+      card.style.setProperty("--mx", `${e.clientX - r.left}px`);
+      card.style.setProperty("--my", `${e.clientY - r.top}px`);
+    };
+    document.addEventListener("pointermove", onMove);
+
+    // Per-word headline reveals
+    const splitTriggers: gsap.core.Tween[] = [];
+    document.querySelectorAll<HTMLElement>("[data-split]").forEach((el) => {
+      const walk = (node: Node) => {
+        if (node.nodeType === Node.TEXT_NODE) {
+          const frag = document.createDocumentFragment();
+          (node.textContent ?? "").split(/(\s+)/).forEach((part) => {
+            if (!part) return;
+            if (/^\s+$/.test(part)) frag.appendChild(document.createTextNode(" "));
+            else {
+              const span = document.createElement("span");
+              span.className = "split-word";
+              span.textContent = part;
+              frag.appendChild(span);
+            }
+          });
+          node.parentNode?.replaceChild(frag, node);
+        } else if (node.nodeType === Node.ELEMENT_NODE && (node as Element).tagName !== "BR") {
+          Array.from(node.childNodes).forEach(walk);
+        }
+      };
+      Array.from(el.childNodes).forEach(walk);
+      splitTriggers.push(
+        gsap.fromTo(
+          el.querySelectorAll(".split-word"),
+          { y: 44, opacity: 0, filter: "blur(10px)" },
+          {
+            y: 0,
+            opacity: 1,
+            filter: "blur(0px)",
+            duration: 0.95,
+            stagger: 0.055,
+            ease: "power3.out",
+            scrollTrigger: { trigger: el, start: "top 88%" },
+          },
+        ),
+      );
+    });
+
     const els = gsap.utils.toArray<HTMLElement>("[data-reveal]");
     const triggers = els.map((el) =>
       gsap.fromTo(
@@ -46,6 +102,11 @@ export default function ScrollFx() {
     );
     return () => {
       document.removeEventListener("click", onClick);
+      document.removeEventListener("pointermove", onMove);
+      splitTriggers.forEach((t) => {
+        t.scrollTrigger?.kill();
+        t.kill();
+      });
       triggers.forEach((t) => {
         t.scrollTrigger?.kill();
         t.kill();

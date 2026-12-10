@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 const CASES = [
   {
@@ -37,9 +37,23 @@ const CASES = [
 
 export default function CaseStudies() {
   const [active, setActive] = useState(0);
+  const paused = useRef(false);
+  useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const id = setInterval(() => {
+      if (!paused.current) setActive((a) => (a + 1) % CASES.length);
+    }, 5200);
+    return () => clearInterval(id);
+  }, []);
   return (
     <div>
-      <div className="flex flex-col gap-3 lg:h-[520px] lg:flex-row">
+      <div
+        className="flex flex-col gap-3 lg:h-[520px] lg:flex-row"
+        onMouseEnter={() => (paused.current = true)}
+        onMouseLeave={() => (paused.current = false)}
+        onFocus={() => (paused.current = true)}
+        onBlur={() => (paused.current = false)}
+      >
         {CASES.map((c, i) => {
           const open = i === active;
           return (
