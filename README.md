@@ -33,9 +33,15 @@ The form posts to `POST /api/demo` with server-side validation and a honeypot.
 Each valid lead is stored in **Cloud Firestore** (Firebase / Google Cloud),
 collection `demoRequests`, via the Firestore REST API from the server.
 
-**Until the two Firebase env vars below are set, leads are only written to
-the server logs (Vercel → Project → Logs) and the API returns
-`delivered:false` — they will not be saved.**
+**Current setup (10 Dec 2026): connected to Firebase project
+`vikram-480113`. The `demoRequests` collection has validated create-only
+rules (no public read/update/delete), the existing collections in that
+project keep their previous access, and the Vercel env vars below are set.
+Leads appear in Firebase console → Firestore Database → `demoRequests`
+with `status: "new"`.**
+
+If the env vars are ever removed, leads fall back to server logs only
+(Vercel → Project → Logs) and the API returns `delivered:false`.
 
 ### Step by step
 
