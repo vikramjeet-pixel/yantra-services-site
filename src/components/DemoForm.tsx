@@ -32,8 +32,8 @@ export default function DemoForm() {
 
   if (state === "done") {
     return (
-      <div className="rounded-3xl border border-amber-500/40 bg-amber-500/10 p-8 text-center" role="status">
-        <p className="font-display text-2xl font-bold text-white">Request received.</p>
+      <div className="rounded-3xl border border-violet-400/40 bg-violet-500/10 p-8 text-center" role="status">
+        <p className="text-2xl font-bold text-white">Request received.</p>
         <p className="mt-2 text-white/60">
           Thank you — we&apos;ll get back to you to arrange your free demo.
         </p>
@@ -42,7 +42,7 @@ export default function DemoForm() {
   }
 
   const inputCls =
-    "w-full rounded-xl border border-white/15 bg-black/50 px-4 py-3 text-white placeholder:text-white/30 outline-none transition focus:border-amber-500 focus:ring-2 focus:ring-amber-500/30 [&>option]:bg-[#101418]";
+    "w-full rounded-xl border border-white/15 bg-black/50 px-4 py-3 text-white placeholder:text-white/30 outline-none transition focus:border-violet-400 focus:ring-2 focus:ring-violet-500/30 [&>option]:bg-[#101418]";
 
   return (
     <form onSubmit={onSubmit} className="grid gap-4 sm:grid-cols-2" noValidate={false}>
@@ -89,7 +89,7 @@ export default function DemoForm() {
       <button
         type="submit"
         disabled={state === "sending"}
-        className="rounded-full bg-amber-500 px-8 py-4 text-base font-bold text-black transition hover:bg-amber-400 disabled:opacity-60 sm:col-span-2"
+        className="rounded-full rounded-lg bg-white px-8 py-4 font-mono text-sm font-bold uppercase tracking-[0.14em] text-black transition hover:bg-white/85 disabled:opacity-60 sm:col-span-2"
       >
         {state === "sending" ? "Sending…" : "Request my free demo"}
       </button>

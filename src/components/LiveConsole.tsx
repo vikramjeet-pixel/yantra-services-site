@@ -26,12 +26,12 @@ export default function LiveConsole() {
 
   return (
     <div className="relative overflow-hidden rounded-3xl border border-white/12 bg-black/60 shadow-[0_30px_90px_rgba(0,0,0,0.65)] backdrop-blur-xl">
-      <div className="pointer-events-none absolute -right-24 -top-24 h-64 w-64 rounded-full bg-amber-500/20 blur-3xl" aria-hidden="true" />
+      <div className="pointer-events-none absolute -right-24 -top-24 h-64 w-64 rounded-full bg-pink-500/20 blur-3xl" aria-hidden="true" />
       <div className="relative flex items-center justify-between border-b border-white/10 px-5 py-3.5">
         <div className="flex items-center gap-2" aria-hidden="true">
           <span className="h-2.5 w-2.5 rounded-full bg-white/20" />
           <span className="h-2.5 w-2.5 rounded-full bg-white/20" />
-          <span className="h-2.5 w-2.5 rounded-full bg-amber-500" />
+          <span className="h-2.5 w-2.5 rounded-full bg-pink-500" />
         </div>
         <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-white/45">yantra · operations</p>
         <p className="flex items-center gap-2 font-mono text-[11px] font-bold uppercase tracking-[0.18em] text-emerald-400">
@@ -50,13 +50,13 @@ export default function LiveConsole() {
             style={{ opacity: 0.35 + (i / (visible.length - 1)) * 0.65 }}
           >
             <span className="shrink-0 text-white/35">{e.time}</span>
-            <span className="w-[86px] shrink-0 font-bold text-amber-400">{e.tag}</span>
+            <span className="w-[86px] shrink-0 font-bold text-cyan-300">{e.tag}</span>
             <span className="text-white/85">{e.text}</span>
           </p>
         ))}
         <p className="pt-2 text-white/40">
-          <span className="text-amber-500">›</span> agents working while you sleep
-          <span className="ml-1 inline-block h-4 w-2 translate-y-0.5 animate-pulse bg-amber-400" aria-hidden="true" />
+          <span className="text-pink-400">›</span> agents working while you sleep
+          <span className="ml-1 inline-block h-4 w-2 translate-y-0.5 animate-pulse bg-pink-400" aria-hidden="true" />
         </p>
       </div>
       <p className="relative border-t border-white/10 px-5 py-3 text-xs text-white/40">

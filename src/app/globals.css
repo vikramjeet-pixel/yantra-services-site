@@ -1,55 +1,82 @@
 @import "tailwindcss";
 
 @theme {
-  --font-display: var(--font-space-grotesk), ui-sans-serif, system-ui, sans-serif;
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, monospace;
+  --font-serif: var(--font-instrument-serif), Georgia, serif;
 }
 
 html {
   scroll-behavior: smooth;
 }
 
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
 body {
-  background: #050607;
-  color: #f5f3ee;
+  background: #030304;
+  color: #f4f4f2;
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
 }
 
 ::selection {
-  background: #f5a623;
-  color: #050607;
+  background: #8b5cf6;
+  color: #ffffff;
 }
 
 ::-webkit-scrollbar {
   width: 10px;
 }
 ::-webkit-scrollbar-track {
-  background: #050607;
+  background: #030304;
 }
 ::-webkit-scrollbar-thumb {
-  background: #2a2d30;
+  background: #26262c;
   border-radius: 8px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #b45309;
+  background: #4f46e5;
 }
 
-/* Fine blueprint grid for dark sections */
+/* Sunset gradient text: indigo -> violet -> pink -> orange */
+.text-sunset {
+  background: linear-gradient(92deg, #818cf8 0%, #a78bfa 32%, #f472b6 64%, #fb923c 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Halftone dot-matrix panel, dissolving at the bottom edge */
+.halftone {
+  --dot: rgba(139, 92, 246, 0.55);
+  background-image: radial-gradient(circle, var(--dot) 1.4px, transparent 1.5px);
+  background-size: 9px 9px;
+  -webkit-mask-image: linear-gradient(to bottom, black 0%, transparent 92%);
+  mask-image: linear-gradient(to bottom, black 0%, transparent 92%);
+}
+
+/* Fine blueprint grid */
 .bg-grid {
   background-image:
-    linear-gradient(to right, rgba(255, 255, 255, 0.045) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255, 255, 255, 0.045) 1px, transparent 1px);
+    linear-gradient(to right, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
   background-size: 72px 72px;
 }
 
 /* Giant outlined display text */
 .text-outline {
   color: transparent;
-  -webkit-text-stroke: 1px rgba(255, 255, 255, 0.16);
+  -webkit-text-stroke: 1px rgba(255, 255, 255, 0.14);
 }
 
-/* Services ticker */
+/* Reviews marquee */
 @keyframes marquee {
   from {
     transform: translateX(0);
@@ -59,10 +86,12 @@ body {
   }
 }
 .animate-marquee {
-  animation: marquee 30s linear infinite;
+  animation: marquee 55s linear infinite;
+}
+.animate-marquee:hover {
+  animation-play-state: paused;
 }
 
-/* Slow ambient glow drift */
 @keyframes glow-drift {
   0%,
   100% {
@@ -73,7 +102,7 @@ body {
   }
 }
 .animate-glow {
-  animation: glow-drift 14s ease-in-out infinite;
+  animation: glow-drift 16s ease-in-out infinite;
 }
 
 @media (prefers-reduced-motion: reduce) {
