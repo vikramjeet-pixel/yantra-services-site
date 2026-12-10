@@ -32,9 +32,9 @@ export default function DemoForm() {
 
   if (state === "done") {
     return (
-      <div className="rounded-3xl border border-amber-500/40 bg-amber-50 p-8 text-center" role="status">
-        <p className="font-display text-2xl font-bold text-[#101418]">Request received.</p>
-        <p className="mt-2 text-black/60">
+      <div className="rounded-3xl border border-amber-500/40 bg-amber-500/10 p-8 text-center" role="status">
+        <p className="font-display text-2xl font-bold text-white">Request received.</p>
+        <p className="mt-2 text-white/60">
           Thank you — we&apos;ll get back to you to arrange your free demo.
         </p>
       </div>
@@ -42,24 +42,24 @@ export default function DemoForm() {
   }
 
   const inputCls =
-    "w-full rounded-xl border border-black/12 bg-white px-4 py-3 text-[#101418] placeholder:text-black/35 outline-none transition focus:border-amber-500 focus:ring-2 focus:ring-amber-500/25";
+    "w-full rounded-xl border border-white/15 bg-black/50 px-4 py-3 text-white placeholder:text-white/30 outline-none transition focus:border-amber-500 focus:ring-2 focus:ring-amber-500/30 [&>option]:bg-[#101418]";
 
   return (
     <form onSubmit={onSubmit} className="grid gap-4 sm:grid-cols-2" noValidate={false}>
       <div>
-        <label htmlFor="name" className="mb-1.5 block text-sm font-medium text-black/75">Your name</label>
+        <label htmlFor="name" className="mb-1.5 block text-sm font-medium text-white/75">Your name</label>
         <input id="name" name="name" required autoComplete="name" className={inputCls} placeholder="Jane Smith" />
       </div>
       <div>
-        <label htmlFor="email" className="mb-1.5 block text-sm font-medium text-black/75">Work email</label>
+        <label htmlFor="email" className="mb-1.5 block text-sm font-medium text-white/75">Work email</label>
         <input id="email" name="email" type="email" required autoComplete="email" className={inputCls} placeholder="jane@company.com" />
       </div>
       <div>
-        <label htmlFor="company" className="mb-1.5 block text-sm font-medium text-black/75">Business name</label>
+        <label htmlFor="company" className="mb-1.5 block text-sm font-medium text-white/75">Business name</label>
         <input id="company" name="company" required autoComplete="organization" className={inputCls} placeholder="Smith's Bakery" />
       </div>
       <div>
-        <label htmlFor="service" className="mb-1.5 block text-sm font-medium text-black/75">What do you need?</label>
+        <label htmlFor="service" className="mb-1.5 block text-sm font-medium text-white/75">What do you need?</label>
         <select id="service" name="service" required defaultValue="" className={`${inputCls} `}>
           <option value="" disabled>Choose one</option>
           {services.map((s) => (
@@ -69,7 +69,7 @@ export default function DemoForm() {
         </select>
       </div>
       <div className="sm:col-span-2">
-        <label htmlFor="message" className="mb-1.5 block text-sm font-medium text-black/75">
+        <label htmlFor="message" className="mb-1.5 block text-sm font-medium text-white/75">
           What problem should the demo solve?
         </label>
         <textarea
@@ -84,16 +84,16 @@ export default function DemoForm() {
       {/* Honeypot for bots */}
       <input type="text" name="website" tabIndex={-1} autoComplete="off" className="hidden" aria-hidden="true" />
       {state === "error" && (
-        <p className="text-sm text-red-600 sm:col-span-2" role="alert">{error}</p>
+        <p className="text-sm text-red-400 sm:col-span-2" role="alert">{error}</p>
       )}
       <button
         type="submit"
         disabled={state === "sending"}
-        className="rounded-full bg-[#101418] px-8 py-4 text-base font-bold text-white transition hover:bg-black disabled:opacity-60 sm:col-span-2"
+        className="rounded-full bg-amber-500 px-8 py-4 text-base font-bold text-black transition hover:bg-amber-400 disabled:opacity-60 sm:col-span-2"
       >
         {state === "sending" ? "Sending…" : "Request my free demo"}
       </button>
-      <p className="text-center text-sm text-black/45 sm:col-span-2">
+      <p className="text-center text-sm text-white/45 sm:col-span-2">
         No commitment. We build the demo first — you decide after you see it work.
       </p>
     </form>

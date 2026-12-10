@@ -14,6 +14,7 @@ export default function AsciiCanvas({ className = "" }: { className?: string }) 
 
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const glyphs = "·:+xX#%@";
+    const pointer = { x: -9999, y: -9999 };
     let raf = 0;
     let w = 0;
     let h = 0;
@@ -46,25 +47,34 @@ export default function AsciiCanvas({ className = "" }: { className?: string }) 
             Math.sin((nx + ny) * 9 - time * 1.4) * 0.3 +
             Math.sin(Math.hypot(nx - 0.72, ny - 0.35) * 14 - time * 2.4) * 0.35;
           const horizon = 1 - Math.abs(ny - 0.62) * 1.6;
-          const v = Math.max(0, Math.min(1, (wave * 0.5 + 0.5) * horizon));
+          const dist = Math.hypot(x - pointer.x, y - pointer.y);
+          const glow = Math.max(0, 1 - dist / 260) ** 2;
+          const v = Math.max(0, Math.min(1, (wave * 0.5 + 0.5) * horizon + glow * 0.85));
           if (v < 0.08) continue;
           const g = glyphs[Math.min(glyphs.length - 1, Math.floor(v * glyphs.length))];
           const amber = v > 0.72;
           ctx.fillStyle = amber
-            ? `rgba(217, 119, 6, ${0.2 + v * 0.55})`
-            : `rgba(16, 20, 24, ${0.04 + v * 0.22})`;
+            ? `rgba(245, 166, 35, ${0.25 + v * 0.7})`
+            : `rgba(245, 243, 238, ${0.05 + v * 0.3})`;
           ctx.fillText(g, x, y);
         }
       }
       if (!reduced) raf = requestAnimationFrame(draw);
     };
 
+    const onPointer = (e: PointerEvent) => {
+      const rect = canvas.getBoundingClientRect();
+      pointer.x = e.clientX - rect.left;
+      pointer.y = e.clientY - rect.top;
+    };
     resize();
     raf = requestAnimationFrame(draw);
     window.addEventListener("resize", resize);
+    window.addEventListener("pointermove", onPointer);
     return () => {
       cancelAnimationFrame(raf);
       window.removeEventListener("resize", resize);
+      window.removeEventListener("pointermove", onPointer);
     };
   }, []);
 
