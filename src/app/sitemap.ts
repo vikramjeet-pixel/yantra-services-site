@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next";
+import { brand } from "@/config/brand";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const base = process.env.NEXT_PUBLIC_SITE_URL ?? "https://yantra-services-site.vercel.app";
+  const base = brand.siteUrl;
   return [{ url: base, lastModified: new Date(), changeFrequency: "monthly", priority: 1 }];
 }

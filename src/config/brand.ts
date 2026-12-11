@@ -6,6 +6,7 @@
  */
 export const brand = {
   name: "Yantra",
+  siteUrl: "https://tryyantra.com",
   tagline: "AI agents that run your business operations.",
   description:
     "Yantra builds AI voice agents, WhatsApp agents, automations, websites and internal systems for businesses worldwide. Book a free demo.",

@@ -24,7 +24,7 @@ const instrumentSerif = Instrument_Serif({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? "https://yantra-services-site.vercel.app"),
+  metadataBase: new URL(brand.siteUrl),
   title: `${brand.name} — ${brand.tagline}`,
   description: brand.description,
   keywords: [
