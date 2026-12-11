@@ -38,11 +38,11 @@ export default function AuroraBackground() {
     });
 
     const ribbons = [
-      { base: 0.16, amp: 0.13, thick: 0.34, speed: 0.16, hue: "79,70,229", alpha: 0.34 },
-      { base: 0.34, amp: 0.17, thick: 0.4, speed: 0.11, hue: "139,92,246", alpha: 0.3 },
-      { base: 0.55, amp: 0.15, thick: 0.38, speed: 0.13, hue: "236,72,153", alpha: 0.24 },
-      { base: 0.76, amp: 0.18, thick: 0.42, speed: 0.09, hue: "249,115,22", alpha: 0.2 },
-      { base: 0.95, amp: 0.12, thick: 0.3, speed: 0.14, hue: "168,85,247", alpha: 0.18 },
+      { base: 0.16, amp: 0.13, thick: 0.34, speed: 0.42, hue: "79,70,229", alpha: 0.34 },
+      { base: 0.34, amp: 0.17, thick: 0.4, speed: 0.3, hue: "139,92,246", alpha: 0.3 },
+      { base: 0.55, amp: 0.15, thick: 0.38, speed: 0.36, hue: "236,72,153", alpha: 0.24 },
+      { base: 0.76, amp: 0.18, thick: 0.42, speed: 0.26, hue: "249,115,22", alpha: 0.2 },
+      { base: 0.95, amp: 0.12, thick: 0.3, speed: 0.38, hue: "168,85,247", alpha: 0.18 },
     ];
 
     const resize = () => {
@@ -58,7 +58,7 @@ export default function AuroraBackground() {
 
     const waveY = (x: number, r: (typeof ribbons)[number], t: number, i: number) => {
       const nx = x / w;
-      const drift = ((scroll * (0.02 + i * 0.008)) % (h * 1.6)) / h;
+      const drift = Math.sin(scroll * 0.00045 + i * 1.3) * 0.09;
       return (
         h *
         (r.base -
@@ -76,7 +76,7 @@ export default function AuroraBackground() {
       ctx.fillRect(0, 0, w, h);
 
       // Soft ambient glows that follow the scroll journey
-      const glowShift = (scroll * 0.05) % h;
+      const glowShift = Math.sin(scroll * 0.0004) * h * 0.12;
       const glows: Array<[number, number, number, string, number]> = [
         [w * 0.82, h * 0.12 - glowShift * 0.4, w * 0.55, "79,70,229", 0.16],
         [w * 0.15, h * 0.55 - glowShift * 0.25, w * 0.5, "236,72,153", 0.1],
