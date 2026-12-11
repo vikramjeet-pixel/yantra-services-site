@@ -78,7 +78,7 @@ export default function DemoForm() {
           required
           rows={4}
           className={inputCls}
-          placeholder="e.g. We miss calls every evening and lose orders. Our customers speak English and Punjabi."
+          placeholder="e.g. We miss calls every evening and lose orders. Our customers speak many different languages."
         />
       </div>
       {/* Honeypot for bots */}

@@ -179,7 +179,7 @@ export default function Home() {
             </a>
           </div>
           <p className="mt-12 font-mono text-xs uppercase tracking-[0.22em] text-white/40" data-reveal>
-            English · Hindi · Punjabi — Auto-Detected &nbsp;&nbsp;|&nbsp;&nbsp; 24/7, Even At 2am
+            Any Language — Auto-Detected &nbsp;&nbsp;|&nbsp;&nbsp; 24/7, Even At 2am
           </p>
           </div>
           <div
@@ -230,7 +230,7 @@ export default function Home() {
             <dl className="mt-10 grid grid-cols-2 gap-x-5 gap-y-8 sm:gap-x-8">
               {[
                 ["24/7", "Calls & Messages Answered"],
-                ["3 Languages", "English · Hindi · Punjabi"],
+                ["Any Language", "Auto-Detected On Every Call"],
                 ["2 Hrs → ~1 Min", "Real Automation, Daily Use"],
                 ["Worldwide", "Built In Birmingham, UK"],
               ].map(([v, l]) => (

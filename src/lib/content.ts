@@ -4,8 +4,8 @@ export const services = [
     index: "01",
     title: "AI Voice Calling Agents",
     headline: "Every call answered. Even at 2am.",
-    body: "A voice agent that picks up inbound calls, takes orders and bookings, answers questions, and makes outbound calls to chase suppliers or follow up leads. It speaks the caller's language — English, Hindi or Punjabi — automatically.",
-    points: ["Inbound call answering", "Orders & bookings by phone", "Outbound supplier / lead chasing", "English · Hindi · Punjabi"],
+    body: "A voice agent that picks up inbound calls, takes orders and bookings, answers questions, and makes outbound calls to chase suppliers or follow up leads. It speaks the caller's language — any language — automatically.",
+    points: ["Inbound call answering", "Orders & bookings by phone", "Outbound supplier / lead chasing", "Any language, auto-detected"],
     whyPays: "Why it pays: every answered call is an order or booking that would have gone to the next business on Google. Illustrative maths — miss just 5 calls a day and, over a month, that is ~150 chances to sell, gone.",
   },
   {
@@ -127,7 +127,7 @@ export const faqs = [
   },
   {
     q: "Which languages can the voice agent speak?",
-    a: "English, Hindi and Punjabi, with automatic detection — the caller just starts talking and the agent replies in the same language. More languages are possible depending on your customers.",
+    a: "Any language, with automatic detection — the caller just starts talking and the agent replies in the same language, whatever it is.",
   },
   {
     q: "Do I need to change the tools I already use?",

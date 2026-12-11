@@ -18,7 +18,7 @@ const CASES = [
     label: "Voice Agent",
     business: "Supermarket · Example Scenario",
     metric: "Missed Calls, Near Zero.",
-    body: "A voice agent answers in the caller's own language — English, Hindi or Punjabi — takes the order and chases suppliers for delivery times. Evenings, weekends and 2am: covered. The phone stops being a leak.",
+    body: "A voice agent answers in the caller's own language — any language — takes the order and chases suppliers for delivery times. Evenings, weekends and 2am: covered. The phone stops being a leak.",
     points: ["Every call answered, 24/7", "Orders in the caller's language", "Suppliers chased automatically"],
     tint: "from-violet-500/70 via-indigo-500/40 to-transparent",
     dot: "rgba(139,92,246,0.55)",
