@@ -83,7 +83,7 @@ export default function SalesGraph({ compact = false }: { compact?: boolean }) {
       MONTHS.forEach((m, i) => {
         ctx.fillStyle = "rgba(255,255,255,0.42)";
         ctx.textAlign = i === 0 ? "left" : i === MONTHS.length - 1 ? "right" : "center";
-        ctx.fillText(w < 430 ? `M${i + 1}` : m.toUpperCase(), X(i), h - 14);
+        ctx.fillText(w < 560 ? `M${i + 1}` : m.toUpperCase(), X(i), h - 14);
       });
 
       const totalSegs = MONTHS.length - 1;
@@ -211,16 +211,19 @@ export default function SalesGraph({ compact = false }: { compact?: boolean }) {
 
     resize();
     raf = requestAnimationFrame(draw);
+    const ro = new ResizeObserver(() => resize());
+    if (canvas.parentElement) ro.observe(canvas.parentElement);
     window.addEventListener("resize", resize);
     return () => {
       cancelAnimationFrame(raf);
       io.disconnect();
+      ro.disconnect();
       window.removeEventListener("resize", resize);
     };
   }, []);
 
   return (
-    <div>
+    <div className="min-w-0">
       <div className={`grid grid-cols-3 ${compact ? "gap-2 sm:gap-3" : "gap-4"}`}>
         {[
           { label: "Sales Growth", ref: pctRef, initial: "+0%" },
@@ -241,7 +244,7 @@ export default function SalesGraph({ compact = false }: { compact?: boolean }) {
         ))}
       </div>
       <div className={`rounded-xl border border-white/12 bg-black/60 backdrop-blur ${compact ? "mt-2 p-2 sm:mt-3 sm:p-4" : "mt-4 p-4 sm:p-6"}`}>
-        <canvas ref={canvasRef} aria-label="Illustrative graph showing sales growth after Yantra goes live, compared with staying flat without it" role="img" />
+        <canvas className="block max-w-full" ref={canvasRef} aria-label="Illustrative graph showing sales growth after Yantra goes live, compared with staying flat without it" role="img" />
       </div>
     </div>
   );

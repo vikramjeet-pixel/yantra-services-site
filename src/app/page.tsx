@@ -148,8 +148,8 @@ export default function Home() {
       {/* ---------- Hero ---------- */}
       <section id="top" className="relative flex min-h-svh flex-col justify-center overflow-hidden">
         <div className="absolute inset-0 bg-gradient-to-r from-[#030304]/70 via-[#030304]/20 to-transparent" aria-hidden="true" />
-        <div className="relative mx-auto grid w-full max-w-[1600px] items-center gap-12 px-6 pb-24 pt-32 sm:px-12 lg:grid-cols-[1.02fr_0.98fr] lg:gap-16 lg:px-24 lg:pb-20 lg:pt-36">
-          <div>
+        <div className="relative mx-auto grid w-full min-w-0 max-w-[1600px] items-center gap-12 px-6 pb-24 pt-32 sm:px-12 lg:grid-cols-[1.02fr_0.98fr] lg:gap-16 lg:px-24 lg:pb-20 lg:pt-36">
+          <div className="min-w-0">
           <p
             className="flex items-center gap-3 font-mono text-xs uppercase tracking-[0.22em] text-white/55"
             data-reveal
@@ -158,7 +158,7 @@ export default function Home() {
             AI Agents For Businesses, Worldwide
           </p>
           <h1
-            className="mt-8 max-w-5xl text-[3.2rem] font-medium leading-[1.0] tracking-[-0.025em] text-white sm:text-7xl lg:text-[5.6rem] xl:text-[6.5rem]"
+            className="mt-8 max-w-5xl text-[3.2rem] font-medium leading-[1.0] tracking-[-0.025em] text-white sm:text-7xl lg:text-[4.9rem] xl:text-[5.9rem]"
             data-split
           >
             Your Business,
@@ -183,7 +183,7 @@ export default function Home() {
           </p>
           </div>
           <div
-            className="relative w-full max-w-[640px] justify-self-center lg:justify-self-end"
+            className="relative w-full min-w-0 max-w-[640px] justify-self-center lg:justify-self-end"
             data-reveal
           >
             <div className="mb-3 flex items-center justify-between px-1">
