@@ -11,7 +11,7 @@ const WITH = [100, 121, 148, 179, 214, 252];
  * rising sunset "with Yantra" line that draws itself in a loop, with a
  * travelling pulse dot and ticking counters. Illustrative scenario.
  */
-export default function SalesGraph() {
+export default function SalesGraph({ compact = false }: { compact?: boolean }) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const pctRef = useRef<HTMLSpanElement>(null);
   const ordersRef = useRef<HTMLSpanElement>(null);
@@ -34,7 +34,7 @@ export default function SalesGraph() {
       const parent = canvas.parentElement;
       if (!parent) return;
       w = parent.clientWidth;
-      h = Math.max(300, Math.min(440, w * 0.46));
+      h = Math.max(230, Math.min(440, w * 0.52));
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
       canvas.width = w * dpr;
       canvas.height = h * dpr;
@@ -58,7 +58,7 @@ export default function SalesGraph() {
 
       ctx.clearRect(0, 0, w, h);
       const padL = 14;
-      const padR = 86;
+      const padR = w < 430 ? 60 : 86;
       const padT = 34;
       const padB = 42;
       const iw = w - padL - padR;
@@ -83,7 +83,7 @@ export default function SalesGraph() {
       MONTHS.forEach((m, i) => {
         ctx.fillStyle = "rgba(255,255,255,0.42)";
         ctx.textAlign = i === 0 ? "left" : i === MONTHS.length - 1 ? "right" : "center";
-        ctx.fillText(m.toUpperCase(), X(i), h - 14);
+        ctx.fillText(w < 430 ? `M${i + 1}` : m.toUpperCase(), X(i), h - 14);
       });
 
       const totalSegs = MONTHS.length - 1;
@@ -179,7 +179,7 @@ export default function SalesGraph() {
       if (drawP > 0.55) {
         const a = Math.min(1, (drawP - 0.55) / 0.3) * holdFade;
         ctx.textAlign = "left";
-        ctx.font = "bold 15px ui-monospace, monospace";
+        ctx.font = `bold ${w < 430 ? 13 : 15}px ui-monospace, monospace`;
         ctx.fillStyle = `rgba(251,146,60,${a})`;
         ctx.fillText("+152%", X(5) + 12, Y(WITH[5]) + 5);
         ctx.font = "11px ui-monospace, monospace";
@@ -221,7 +221,7 @@ export default function SalesGraph() {
 
   return (
     <div>
-      <div className="grid grid-cols-3 gap-4">
+      <div className={`grid grid-cols-3 ${compact ? "gap-2 sm:gap-3" : "gap-4"}`}>
         {[
           { label: "Sales Growth", ref: pctRef, initial: "+0%" },
           { label: "Orders / Month", ref: ordersRef, initial: "1,240" },
@@ -229,18 +229,18 @@ export default function SalesGraph() {
         ].map((s) => (
           <div
             key={s.label}
-            className="rounded-xl border border-white/12 bg-black/60 px-5 py-5 backdrop-blur"
+            className={`rounded-xl border border-white/12 bg-black/60 backdrop-blur ${compact ? "px-3 py-3 sm:px-4 sm:py-4" : "px-5 py-5"}`}
           >
             <p className="font-mono text-[10px] uppercase tracking-[0.22em] text-white/45 sm:text-[11px]">
               {s.label}
             </p>
-            <p className="mt-2 text-3xl font-medium tracking-tight text-white sm:text-5xl">
+            <p className={`mt-2 font-medium tracking-tight text-white ${compact ? "text-xl sm:text-3xl" : "text-3xl sm:text-5xl"}`}>
               <span ref={s.ref}>{s.initial}</span>
             </p>
           </div>
         ))}
       </div>
-      <div className="mt-4 rounded-xl border border-white/12 bg-black/60 p-4 backdrop-blur sm:p-6">
+      <div className={`rounded-xl border border-white/12 bg-black/60 backdrop-blur ${compact ? "mt-2 p-2 sm:mt-3 sm:p-4" : "mt-4 p-4 sm:p-6"}`}>
         <canvas ref={canvasRef} aria-label="Illustrative graph showing sales growth after Yantra goes live, compared with staying flat without it" role="img" />
       </div>
     </div>

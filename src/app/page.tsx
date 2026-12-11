@@ -148,7 +148,8 @@ export default function Home() {
       {/* ---------- Hero ---------- */}
       <section id="top" className="relative flex min-h-svh flex-col justify-center overflow-hidden">
         <div className="absolute inset-0 bg-gradient-to-r from-[#030304]/70 via-[#030304]/20 to-transparent" aria-hidden="true" />
-        <div className="relative mx-auto w-full max-w-[1600px] px-6 pb-20 pt-36 sm:px-12 lg:px-24">
+        <div className="relative mx-auto grid w-full max-w-[1600px] items-center gap-12 px-6 pb-24 pt-32 sm:px-12 lg:grid-cols-[1.02fr_0.98fr] lg:gap-16 lg:px-24 lg:pb-20 lg:pt-36">
+          <div>
           <p
             className="flex items-center gap-3 font-mono text-xs uppercase tracking-[0.22em] text-white/55"
             data-reveal
@@ -157,7 +158,7 @@ export default function Home() {
             AI Agents For Businesses, Worldwide
           </p>
           <h1
-            className="mt-8 max-w-5xl text-[3.2rem] font-medium leading-[1.0] tracking-[-0.025em] text-white sm:text-7xl lg:text-[6.5rem]"
+            className="mt-8 max-w-5xl text-[3.2rem] font-medium leading-[1.0] tracking-[-0.025em] text-white sm:text-7xl lg:text-[5.6rem] xl:text-[6.5rem]"
             data-split
           >
             Your Business,
@@ -180,9 +181,31 @@ export default function Home() {
           <p className="mt-12 font-mono text-xs uppercase tracking-[0.22em] text-white/40" data-reveal>
             English · Hindi · Punjabi — Auto-Detected &nbsp;&nbsp;|&nbsp;&nbsp; 24/7, Even At 2am
           </p>
+          </div>
+          <div
+            className="relative w-full max-w-[640px] justify-self-center lg:justify-self-end"
+            data-reveal
+          >
+            <div className="mb-3 flex items-center justify-between px-1">
+              <p className="font-mono text-[11px] uppercase tracking-[0.24em] text-white/55">
+                {"{ Sales After Yantra }"}
+              </p>
+              <p className="flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.24em] text-white/55">
+                <span className="relative flex h-2 w-2">
+                  <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-orange-400 opacity-70" />
+                  <span className="relative inline-flex h-2 w-2 rounded-full bg-orange-400" />
+                </span>
+                Live
+              </p>
+            </div>
+            <SalesGraph compact />
+            <p className="mt-3 px-1 text-xs text-white/45">
+              Illustrative six-month scenario — your demo is measured against your actual numbers.
+            </p>
+          </div>
         </div>
         <p
-          className="absolute bottom-8 left-1/2 -translate-x-1/2 font-mono text-[11px] uppercase tracking-[0.34em] text-white/40"
+          className="absolute bottom-8 left-1/2 hidden -translate-x-1/2 font-mono text-[11px] uppercase tracking-[0.34em] text-white/40 lg:block"
           aria-hidden="true"
         >
           [ Scroll To Continue ]
@@ -516,26 +539,6 @@ export default function Home() {
               Illustrative comparison — your demo is measured against your actual numbers.
             </p>
           </div>
-        </div>
-      </section>
-
-      {/* ---------- Sales graph ---------- */}
-      <section className="relative mx-auto max-w-[1600px] px-6 py-16 sm:px-12 lg:px-24 lg:py-24">
-        <div className="text-center">
-          <Eyebrow>After Yantra</Eyebrow>
-          <h2 className={`${H2} mx-auto mt-6 max-w-3xl`} data-split>
-            Watch The Graph Bend.
-          </h2>
-          <p className={`mx-auto mt-6 max-w-2xl text-lg ${MUTED}`} data-reveal>
-            Every call answered, every WhatsApp replied to, every follow-up sent — this is what
-            six months of no leaks does to a sales line.
-          </p>
-        </div>
-        <div className="mx-auto mt-10 max-w-5xl" data-reveal>
-          <SalesGraph />
-          <p className="mt-6 text-center text-sm text-white/45">
-            Illustrative six-month scenario — your demo is measured against your actual numbers.
-          </p>
         </div>
       </section>
 
