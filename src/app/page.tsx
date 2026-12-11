@@ -1,4 +1,4 @@
-import AsciiCanvas from "@/components/AsciiCanvas";
+import AuroraBackground from "@/components/AuroraBackground";
 import CaseStudies from "@/components/CaseStudies";
 import DemoForm from "@/components/DemoForm";
 import LiveConsole from "@/components/LiveConsole";
@@ -94,6 +94,7 @@ const REVIEWS = [
 export default function Home() {
   return (
     <main className="overflow-x-clip bg-[#030304] text-white">
+      <AuroraBackground />
       <ScrollFx />
       <div
         id="scroll-progress"
@@ -145,11 +146,7 @@ export default function Home() {
 
       {/* ---------- Hero ---------- */}
       <section id="top" className="relative flex min-h-svh flex-col justify-center overflow-hidden">
-        <div className="absolute inset-0" aria-hidden="true">
-          <AsciiCanvas className="h-full w-full" />
-          <div className="absolute inset-0 bg-gradient-to-r from-[#030304]/85 via-[#030304]/25 to-transparent" />
-          <div className="absolute inset-x-0 bottom-0 h-44 bg-gradient-to-t from-[#030304] to-transparent" />
-        </div>
+        <div className="absolute inset-0 bg-gradient-to-r from-[#030304]/70 via-[#030304]/20 to-transparent" aria-hidden="true" />
         <div className="relative mx-auto w-full max-w-[1600px] px-6 pb-20 pt-36 sm:px-12 lg:px-24">
           <p
             className="flex items-center gap-3 font-mono text-xs uppercase tracking-[0.22em] text-white/55"
@@ -285,10 +282,7 @@ export default function Home() {
 
       {/* ---------- Reveal ---------- */}
       <section className="relative overflow-hidden py-20 lg:py-28">
-        <div className="absolute inset-0 opacity-80" aria-hidden="true">
-          <AsciiCanvas className="h-full w-full" />
-          <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_0%,#030304_78%)]" />
-        </div>
+
         <div className="relative mx-auto max-w-[1600px] px-6 text-center sm:px-12">
           <p className="font-mono text-xs uppercase tracking-[0.3em] text-white/55" data-reveal>
             ( Introducing )
@@ -651,10 +645,7 @@ export default function Home() {
       {/* ---------- Final CTA + form ---------- */}
       <section id="demo" className="relative scroll-mt-28 px-4 pb-16 pt-6 sm:px-8 lg:px-14">
         <div className="relative overflow-hidden rounded-2xl border border-white/10 px-6 py-14 sm:px-12 lg:py-20">
-          <div className="absolute inset-0" aria-hidden="true">
-            <AsciiCanvas className="h-full w-full" />
-            <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(3,3,4,0.25)_0%,#030304_82%)]" />
-          </div>
+          <div className="absolute inset-0 bg-black/35 backdrop-blur-[2px]" aria-hidden="true" />
           <div className="relative mx-auto max-w-3xl">
             <div className="text-center">
               <p className="font-mono text-xs uppercase tracking-[0.3em] text-white/60" data-reveal>
@@ -752,10 +743,7 @@ export default function Home() {
           </nav>
         </div>
         <div className="relative">
-          <div className="absolute inset-0 opacity-50" aria-hidden="true">
-            <AsciiCanvas className="h-full w-full" />
-            <div className="absolute inset-0 bg-gradient-to-t from-transparent to-[#030304]" />
-          </div>
+
           <p
             className="relative select-none text-center font-serif text-[21vw] leading-[0.82] tracking-tight text-white"
             aria-hidden="true"
