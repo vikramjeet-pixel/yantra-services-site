@@ -1,4 +1,5 @@
 import AuroraBackground from "@/components/AuroraBackground";
+import SalesGraph from "@/components/SalesGraph";
 import CaseStudies from "@/components/CaseStudies";
 import DemoForm from "@/components/DemoForm";
 import LiveConsole from "@/components/LiveConsole";
@@ -515,6 +516,26 @@ export default function Home() {
               Illustrative comparison — your demo is measured against your actual numbers.
             </p>
           </div>
+        </div>
+      </section>
+
+      {/* ---------- Sales graph ---------- */}
+      <section className="relative mx-auto max-w-[1600px] px-6 py-16 sm:px-12 lg:px-24 lg:py-24">
+        <div className="text-center">
+          <Eyebrow>After Yantra</Eyebrow>
+          <h2 className={`${H2} mx-auto mt-6 max-w-3xl`} data-split>
+            Watch The Graph Bend.
+          </h2>
+          <p className={`mx-auto mt-6 max-w-2xl text-lg ${MUTED}`} data-reveal>
+            Every call answered, every WhatsApp replied to, every follow-up sent — this is what
+            six months of no leaks does to a sales line.
+          </p>
+        </div>
+        <div className="mx-auto mt-10 max-w-5xl" data-reveal>
+          <SalesGraph />
+          <p className="mt-6 text-center text-sm text-white/45">
+            Illustrative six-month scenario — your demo is measured against your actual numbers.
+          </p>
         </div>
       </section>
 
