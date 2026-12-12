@@ -1,5 +1,6 @@
 import AuroraBackground from "@/components/AuroraBackground";
 import SalesGraph from "@/components/SalesGraph";
+import Tools from "@/components/Tools";
 import CaseStudies from "@/components/CaseStudies";
 import DemoForm from "@/components/DemoForm";
 import LiveConsole from "@/components/LiveConsole";
@@ -172,10 +173,10 @@ export default function Home() {
           <div className="mt-11 flex flex-wrap items-center gap-4" data-reveal>
             <PrimaryCta>{brand.cta.primary}</PrimaryCta>
             <a
-              href="#services"
+              href="#tools"
               className="inline-flex h-14 items-center gap-3 rounded-lg border border-white/12 bg-black/50 px-6 font-mono text-sm font-medium uppercase tracking-[0.14em] text-white backdrop-blur transition hover:bg-white/[0.06]"
             >
-              <span className="text-white/40">$</span> see-what-we-build
+              <span className="text-white/40">$</span> try-the-tools
             </a>
           </div>
           <p className="mt-12 font-mono text-xs uppercase tracking-[0.22em] text-white/40" data-reveal>
@@ -210,6 +211,22 @@ export default function Home() {
         >
           [ Scroll To Continue ]
         </p>
+      </section>
+
+
+      {/* ---------- Interactive tools ---------- */}
+      <section id="tools" className="relative mx-auto max-w-[1600px] scroll-mt-28 px-6 py-16 sm:px-12 lg:px-24 lg:py-24">
+        <Eyebrow>Try It Yourself</Eyebrow>
+        <h2 className={`${H2} mt-6 max-w-3xl`} data-split>
+          Don&apos;t Read About It. Play With It.
+        </h2>
+        <p className={`mt-6 max-w-2xl text-lg leading-relaxed ${MUTED}`} data-reveal>
+          Four small tools, right here. See what missed calls cost you, hear an agent answer
+          in your shop&apos;s name, and watch a WhatsApp order get handled in seconds.
+        </p>
+        <div className="mt-10" data-reveal>
+          <Tools />
+        </div>
       </section>
 
       {/* ---------- Live operations + stats ---------- */}
@@ -281,48 +298,6 @@ export default function Home() {
           ))}
         </div>
 
-        <div className="mt-14 grid gap-10 lg:grid-cols-[1fr_1.4fr]">
-          <div>
-            <Eyebrow>One Ordinary Day, Before</Eyebrow>
-            <p className="mt-6 max-w-md text-3xl font-medium leading-snug tracking-tight text-white" data-reveal>
-              None of these customers complained.{" "}
-              <span className="text-white/45">They just quietly bought from someone else.</span>
-            </p>
-          </div>
-          <div>
-            {dayBefore.map((d) => (
-              <div
-                key={d.time}
-                data-reveal
-                className="grid gap-2 border-t border-white/[0.08] py-6 sm:grid-cols-[150px_1fr] sm:gap-8"
-              >
-                <span className="font-mono text-sm font-medium text-pink-400/90">{d.time}</span>
-                <p className="max-w-3xl text-lg leading-relaxed text-white/70">{d.text}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* ---------- Reveal ---------- */}
-      <section className="relative overflow-hidden py-20 lg:py-28">
-
-        <div className="relative mx-auto max-w-[1600px] px-6 text-center sm:px-12">
-          <p className="font-mono text-xs uppercase tracking-[0.3em] text-white/55" data-reveal>
-            ( Introducing )
-          </p>
-          <p className="mt-8 text-7xl font-medium tracking-[-0.03em] text-white sm:text-9xl" data-reveal>
-            {brand.name}
-            <span className="text-sunset">.</span>
-          </p>
-          <p className="mx-auto mt-8 max-w-2xl text-xl leading-relaxed text-white/60" data-reveal>
-            One builder for the systems that run your operations — calls answered, orders taken,
-            paperwork processed, follow-ups sent. While you sleep.
-          </p>
-          <div className="mt-11 flex justify-center" data-reveal>
-            <PrimaryCta>{brand.cta.primary}</PrimaryCta>
-          </div>
-        </div>
       </section>
 
       {/* ---------- Services ---------- */}

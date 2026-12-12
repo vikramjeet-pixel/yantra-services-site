@@ -57,7 +57,7 @@ export default function SalesGraph({ compact = false }: { compact?: boolean }) {
       const holdFade = elapsed > 6200 ? 1 - (elapsed - 6200) / 800 : 1;
 
       ctx.clearRect(0, 0, w, h);
-      const padL = 14;
+      const padL = 40;
       const padR = w < 430 ? 60 : 86;
       const padT = 34;
       const padB = 42;
@@ -68,10 +68,14 @@ export default function SalesGraph({ compact = false }: { compact?: boolean }) {
       const X = (i: number) => padL + (i / (MONTHS.length - 1)) * iw;
       const Y = (v: number) => padT + ih - ((v - minV) / (maxV - minV)) * ih;
 
-      // Grid
+      // Grid + y-axis labels
       ctx.font = "11px ui-monospace, monospace";
       for (let g = 0; g <= 4; g++) {
         const y = padT + (ih / 4) * g;
+        const val = Math.round(maxV - ((maxV - minV) / 4) * g);
+        ctx.fillStyle = "rgba(255,255,255,0.38)";
+        ctx.textAlign = "left";
+        ctx.fillText(String(val), padL, y - 6);
         ctx.beginPath();
         ctx.moveTo(padL, y);
         ctx.lineTo(padL + iw, y);
@@ -161,6 +165,21 @@ export default function SalesGraph({ compact = false }: { compact?: boolean }) {
       ctx.fillText("YANTRA GOES LIVE", lx + 8, padT - 12);
       void ly;
 
+      // Data dots
+      for (let i = 0; i < MONTHS.length; i++) {
+        if (upto < i) break;
+        const [dx, dy] = pointAt(WITH, i);
+        ctx.beginPath();
+        ctx.arc(dx, dy, 4, 0, Math.PI * 2);
+        ctx.fillStyle = "#0b0b10";
+        ctx.globalAlpha = holdFade;
+        ctx.fill();
+        ctx.strokeStyle = "#f472b6";
+        ctx.lineWidth = 2;
+        ctx.stroke();
+        ctx.globalAlpha = 1;
+      }
+
       // Travelling pulse dot at the head of the with-line
       const [hx, hy] = pointAt(WITH, upto);
       const pulse = 1 + 0.35 * Math.sin(now * 0.006);
@@ -244,6 +263,17 @@ export default function SalesGraph({ compact = false }: { compact?: boolean }) {
         ))}
       </div>
       <div className={`rounded-xl border border-white/12 bg-black/60 backdrop-blur ${compact ? "mt-2 p-2 sm:mt-3 sm:p-4" : "mt-4 p-4 sm:p-6"}`}>
+        <div className="flex flex-wrap items-center gap-x-6 gap-y-1 px-1 pb-1 font-mono text-[10px] uppercase tracking-[0.2em] text-white/50">
+          <span className="flex items-center gap-2">
+            <span className="inline-block h-[3px] w-7 rounded-full bg-gradient-to-r from-indigo-400 via-pink-500 to-orange-400" />
+            With Yantra
+          </span>
+          <span className="flex items-center gap-2">
+            <span className="inline-block h-[3px] w-7 rounded-full bg-white/35" />
+            Without
+          </span>
+          <span className="ml-auto hidden sm:inline">Indexed sales · Month 1 = 100</span>
+        </div>
         <canvas className="block max-w-full" ref={canvasRef} aria-label="Illustrative graph showing sales growth after Yantra goes live, compared with staying flat without it" role="img" />
       </div>
     </div>
