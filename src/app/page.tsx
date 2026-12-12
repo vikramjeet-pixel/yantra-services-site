@@ -191,15 +191,15 @@ export default function Home() {
         </div>
         <div className="mt-10 grid gap-4 lg:grid-cols-2">
           {services.map((s) => (
-            <article key={s.id} data-reveal className={`${CARD} group p-8 sm:p-10`}>
+            <article key={s.id} data-reveal className={`${CARD} group p-6 sm:p-10`}>
               <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-indigo-500/60 via-pink-500/60 to-orange-500/60 opacity-60 transition group-hover:opacity-100" aria-hidden="true" />
               <div className="flex items-start justify-between gap-6">
-                <p className="font-mono text-[11px] font-medium uppercase tracking-[0.24em] text-white/45">
+                <p className="font-mono text-[10px] font-medium uppercase leading-relaxed tracking-[0.16em] text-white/45 sm:text-[11px] sm:tracking-[0.24em]">
                   {"{ "}
                   {s.title}
                   {" }"}
                 </p>
-                <span className="font-mono text-sm text-white/35">{s.index} / 06</span>
+                <span className="shrink-0 whitespace-nowrap font-mono text-sm text-white/35">{s.index} / 06</span>
               </div>
               <h3 className="mt-8 max-w-md text-3xl font-medium leading-[1.1] tracking-tight text-white sm:text-4xl">
                 {s.headline}
@@ -235,7 +235,7 @@ export default function Home() {
           {processSteps.map((p) => (
             <article key={p.step} data-reveal className={`${CARD} p-8`}>
               <p className="font-mono text-sm text-white/40">{p.step}</p>
-              <h3 className="mt-16 text-2xl font-medium tracking-tight text-white">{p.title}</h3>
+              <h3 className="mt-8 text-2xl sm:mt-16 font-medium tracking-tight text-white">{p.title}</h3>
               <p className={`mt-3 leading-relaxed ${MUTED}`}>{p.body}</p>
             </article>
           ))}
@@ -344,9 +344,6 @@ export default function Home() {
               [
                 "Company",
                 [
-                  ["Use Cases", "#use-cases"],
-                  ["Case Studies", "#case-studies"],
-                  ["Real Builds", "#builds"],
                   ["Process", "#process"],
                 ],
               ],

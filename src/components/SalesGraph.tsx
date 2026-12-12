@@ -57,7 +57,7 @@ export default function SalesGraph({ compact = false }: { compact?: boolean }) {
 
       ctx.clearRect(0, 0, w, h);
       const padL = 40;
-      const padR = w < 430 ? 60 : 86;
+      const padR = w < 430 ? 78 : 86;
       const padT = 34;
       const padB = 42;
       const iw = w - padL - padR;
