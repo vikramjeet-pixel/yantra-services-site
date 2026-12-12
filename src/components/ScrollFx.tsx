@@ -61,7 +61,17 @@ export default function ScrollFx() {
           (node.textContent ?? "").split(/(\s+)/).forEach((part) => {
             if (!part) return;
             if (/^\s+$/.test(part)) frag.appendChild(document.createTextNode(" "));
-            else {
+            else if (el.hasAttribute("data-letters")) {
+              const word = document.createElement("span");
+              word.className = "inline-block whitespace-nowrap";
+              part.split("").forEach((ch) => {
+                const span = document.createElement("span");
+                span.className = "split-word";
+                span.textContent = ch;
+                word.appendChild(span);
+              });
+              frag.appendChild(word);
+            } else {
               const span = document.createElement("span");
               span.className = "split-word";
               span.textContent = part;
@@ -89,13 +99,30 @@ export default function ScrollFx() {
             opacity: 1,
             filter: "blur(0px)",
             duration: 0.95,
-            stagger: 0.055,
+            stagger: el.hasAttribute("data-letters") ? 0.028 : 0.055,
             ease: "power3.out",
             scrollTrigger: { trigger: el, start: "top 88%" },
           },
         ),
       );
     });
+
+    // Process stacking cards: previous card scales down as the next covers it
+    const stackCards = gsap.utils.toArray<HTMLElement>("[data-stack-card]");
+    const stackTriggers = stackCards.slice(0, -1).map((card, i) =>
+      gsap.to(card, {
+        scale: 0.94,
+        filter: "brightness(0.65)",
+        transformOrigin: "center top",
+        ease: "none",
+        scrollTrigger: {
+          trigger: stackCards[i + 1],
+          start: "top bottom",
+          end: "top top+=140",
+          scrub: true,
+        },
+      }),
+    );
 
     const els = gsap.utils.toArray<HTMLElement>("[data-reveal]");
     const triggers = els.map((el) =>
@@ -116,6 +143,10 @@ export default function ScrollFx() {
       document.removeEventListener("click", onClick);
       document.removeEventListener("pointermove", onMove);
       splitTriggers.forEach((t) => {
+        t.scrollTrigger?.kill();
+        t.kill();
+      });
+      stackTriggers.forEach((t) => {
         t.scrollTrigger?.kill();
         t.kill();
       });

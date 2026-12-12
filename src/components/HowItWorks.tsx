@@ -1,0 +1,223 @@
+"use client";
+
+import { useEffect, useRef } from "react";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+
+const LAYERS = [
+  {
+    n: "Layer 1",
+    title: "Customer Call / WhatsApp",
+    bold: "Your customer reaches out.",
+    body: "A call, a WhatsApp message, a booking — at any hour, in any language.",
+    side: "left",
+    row: "lg:row-start-4",
+    surface:
+      "bg-[linear-gradient(135deg,rgba(30,27,75,0.92),rgba(12,12,20,0.96))]",
+    pattern:
+      "bg-[radial-gradient(circle,rgba(129,140,248,0.5)_1.2px,transparent_1.3px)] bg-[size:14px_14px]",
+    glyph: "☎",
+  },
+  {
+    n: "Layer 2",
+    title: "Yantra Agent Answers",
+    bold: "The agent picks up in seconds.",
+    body: "It greets them in their own language and understands what they need.",
+    side: "right",
+    row: "lg:row-start-3",
+    surface:
+      "bg-[linear-gradient(135deg,rgba(88,28,135,0.88),rgba(24,10,40,0.96))]",
+    pattern:
+      "bg-[linear-gradient(rgba(167,139,250,0.35)_1px,transparent_1px),linear-gradient(90deg,rgba(167,139,250,0.35)_1px,transparent_1px)] bg-[size:22px_22px]",
+    glyph: "✦",
+  },
+  {
+    n: "Layer 3",
+    title: "Order Booked & Logged",
+    bold: "The order is done and saved.",
+    body: "Confirmed with the customer and written straight into your sheet or system.",
+    side: "left",
+    row: "lg:row-start-2",
+    surface:
+      "bg-[linear-gradient(135deg,rgba(157,23,77,0.82),rgba(40,8,28,0.96))]",
+    pattern:
+      "bg-[radial-gradient(circle,rgba(244,114,182,0.55)_1.6px,transparent_1.7px)] bg-[size:18px_18px]",
+    glyph: "✓",
+  },
+  {
+    n: "Layer 4",
+    title: "Owner Summary",
+    bold: "You just see the result.",
+    body: "A short summary lands with you — what came in, what was booked, what needs you.",
+    side: "right",
+    row: "lg:row-start-1",
+    surface:
+      "bg-[linear-gradient(135deg,rgba(255,255,255,0.94),rgba(203,213,225,0.9))]",
+    pattern: "",
+    glyph: "≡",
+  },
+] as const;
+
+export default function HowItWorks() {
+  const root = useRef<HTMLElement>(null);
+
+  useEffect(() => {
+    if (!root.current) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    gsap.registerPlugin(ScrollTrigger);
+    const ctx = gsap.context(() => {
+      // Plates start compressed, separate as the section scrolls into view.
+      const state = { spread: 16 };
+      const stack = root.current?.querySelector<HTMLElement>("[data-stack]");
+      const apply = () =>
+        stack?.style.setProperty("--spread", `${state.spread}px`);
+      apply();
+      gsap.to(state, {
+        spread: 62,
+        ease: "none",
+        onUpdate: apply,
+        scrollTrigger: {
+          trigger: root.current,
+          start: "top 82%",
+          end: "center 55%",
+          scrub: 0.6,
+        },
+      });
+      // Side cards slide in from their own side.
+      gsap.utils.toArray<HTMLElement>("[data-layer-card]").forEach((card) => {
+        const fromLeft = card.dataset.layerCard === "left";
+        gsap.fromTo(
+          card,
+          { x: fromLeft ? -56 : 56, opacity: 0, filter: "blur(8px)" },
+          {
+            x: 0,
+            opacity: 1,
+            filter: "blur(0px)",
+            duration: 1,
+            ease: "power3.out",
+            scrollTrigger: { trigger: card, start: "top 88%" },
+          },
+        );
+      });
+    }, root);
+    return () => ctx.revert();
+  }, []);
+
+  return (
+    <section
+      ref={root}
+      id="how"
+      className="relative mx-auto max-w-[1600px] scroll-mt-28 px-5 py-12 sm:px-12 sm:py-16 lg:px-24 lg:py-24"
+    >
+      <p className="font-mono text-xs font-medium uppercase tracking-[0.24em] text-white/50" data-reveal>
+        ( How It Works )
+      </p>
+      <h2
+        className="mt-6 max-w-3xl text-[2rem] font-medium leading-[1.04] tracking-[-0.02em] text-white sm:text-5xl lg:text-6xl"
+        data-split
+      >
+        Four Layers. Zero Missed Orders.
+      </h2>
+      <p className="mt-6 max-w-2xl text-lg leading-relaxed text-white/55" data-reveal>
+        Every call and message travels up the stack on its own — you only
+        see the summary at the top.
+      </p>
+
+      <div className="mt-12 grid items-center gap-5 lg:mt-16 lg:grid-cols-[1fr_auto_1fr] lg:grid-rows-4 lg:gap-x-16 lg:gap-y-6">
+        {/* Isometric layered stack */}
+        <div
+          className="relative mx-auto flex h-[400px] w-full max-w-[420px] items-center justify-center sm:h-[460px] lg:col-start-2 lg:row-span-4 lg:h-[620px] lg:w-[440px] lg:max-w-none"
+          aria-hidden="true"
+        >
+          <div className="absolute h-72 w-72 rounded-full bg-violet-600/25 blur-[90px]" />
+          <div className="absolute h-48 w-48 translate-y-24 rounded-full bg-orange-500/15 blur-[70px]" />
+          <div className="how-float relative" style={{ perspective: "1300px" }}>
+            <div
+              data-stack
+              className="relative aspect-square w-[min(58vw,300px)] sm:w-[340px]"
+              style={
+                {
+                  "--spread": "62px",
+                  transformStyle: "preserve-3d",
+                  transform: "rotateX(56deg) rotateZ(-45deg)",
+                } as React.CSSProperties
+              }
+            >
+              {LAYERS.map((layer, i) => (
+                <div
+                  key={layer.n}
+                  className={`absolute inset-0 overflow-hidden rounded-[22px] border ${
+                    i === 3 ? "border-white/70" : "border-white/25"
+                  } ${layer.surface} shadow-[0_30px_60px_rgba(0,0,0,0.55),inset_0_1px_0_rgba(255,255,255,0.35)]`}
+                  style={{
+                    transform: `translateZ(calc(var(--spread) * ${i}))`,
+                  }}
+                >
+                  <div className={`absolute inset-0 opacity-70 ${layer.pattern}`} />
+                  <div className="absolute inset-0 bg-gradient-to-tr from-transparent via-white/[0.07] to-white/[0.18]" />
+                  <span
+                    className={`absolute left-5 top-5 flex h-11 w-11 items-center justify-center rounded-xl text-xl ${
+                      i === 3
+                        ? "bg-black/85 text-white"
+                        : "border border-white/25 bg-white/10 text-white"
+                    }`}
+                  >
+                    {layer.glyph}
+                  </span>
+                  {i === 3 && (
+                    <span className="absolute bottom-6 left-6 flex items-end gap-2">
+                      <span className="block h-5 w-9 rounded-sm bg-black/70" />
+                      <span className="block h-9 w-9 rounded-sm bg-black/80" />
+                      <span className="block h-14 w-9 rounded-sm bg-gradient-to-t from-orange-500 to-pink-500" />
+                    </span>
+                  )}
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+
+        {/* Layer cards */}
+        {LAYERS.map((layer) => (
+          <article
+            key={layer.n}
+            data-layer-card={layer.side}
+            className={`relative rounded-2xl border border-white/15 bg-white/[0.05] p-6 shadow-[inset_0_1px_0_rgba(255,255,255,0.12),0_18px_40px_rgba(0,0,0,0.35)] backdrop-blur-xl transition duration-500 hover:border-white/30 sm:p-7 ${
+              layer.side === "left" ? "lg:col-start-1" : "lg:col-start-3"
+            } ${layer.row}`}
+          >
+            {/* Connector dot + line toward the stack (desktop) */}
+            <span
+              aria-hidden="true"
+              className={`absolute top-1/2 hidden h-px w-14 bg-gradient-to-r lg:block ${
+                layer.side === "left"
+                  ? "-right-14 from-white/40 to-white/5"
+                  : "-left-14 from-white/5 to-white/40"
+              }`}
+            >
+              <span
+                className={`absolute top-1/2 h-2 w-2 -translate-y-1/2 rounded-full bg-white shadow-[0_0_10px_rgba(255,255,255,0.9)] ${
+                  layer.side === "left" ? "-right-1" : "-left-1"
+                }`}
+              />
+            </span>
+            <div className="flex items-center justify-between gap-4">
+              <span className="rounded-sm bg-white px-2 py-0.5 font-mono text-[11px] font-bold uppercase tracking-[0.18em] text-black">
+                {layer.n}
+              </span>
+              <h3 className="text-right font-mono text-sm font-medium tracking-wide text-white sm:text-base">
+                {layer.title}
+              </h3>
+            </div>
+            <p className="mt-4 text-lg font-medium leading-snug text-white">
+              {layer.bold}
+            </p>
+            <p className="mt-2 text-sm leading-relaxed text-white/60">
+              {layer.body}
+            </p>
+          </article>
+        ))}
+      </div>
+    </section>
+  );
+}

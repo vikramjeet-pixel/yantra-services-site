@@ -1,6 +1,7 @@
 import AuroraBackground from "@/components/AuroraBackground";
 import SalesGraph from "@/components/SalesGraph";
 import Tools from "@/components/Tools";
+import HowItWorks from "@/components/HowItWorks";
 import DemoForm from "@/components/DemoForm";
 import ScrollFx from "@/components/ScrollFx";
 import { brand } from "@/config/brand";
@@ -72,6 +73,7 @@ export default function Home() {
           >
             {[
               ["Tools", "#tools"],
+              ["How It Works", "#how"],
               ["Services", "#services"],
               ["Process", "#process"],
               ["FAQ", "#faq"],
@@ -83,10 +85,10 @@ export default function Home() {
           </nav>
           <div className="flex items-center gap-3">
             <a
-              href="#case-studies"
+              href="#how"
               className="hidden h-11 items-center rounded-lg border border-white/12 bg-white/[0.04] px-5 font-mono text-[13px] font-medium uppercase tracking-[0.14em] text-white transition hover:bg-white/[0.08] sm:inline-flex"
             >
-              See Results
+              How It Works
             </a>
             <a
               href="#demo"
@@ -113,6 +115,7 @@ export default function Home() {
           <h1
             className="mt-8 max-w-5xl text-[2.65rem] font-medium leading-[1.02] tracking-[-0.025em] text-white sm:text-7xl lg:text-[4.9rem] xl:text-[5.9rem]"
             data-split
+            data-letters
           >
             Your Business,
             <br />
@@ -181,6 +184,8 @@ export default function Home() {
         </div>
       </section>
 
+      <HowItWorks />
+
       {/* ---------- Services ---------- */}
       <section id="services" className="relative mx-auto max-w-[1600px] scroll-mt-28 px-5 py-12 sm:px-12 sm:py-16 lg:px-24 lg:py-24">
         <div className="text-center">
@@ -215,17 +220,27 @@ export default function Home() {
       {/* ---------- Process ---------- */}
       <section id="process" className="relative mx-auto max-w-[1600px] scroll-mt-28 px-5 py-12 sm:px-12 sm:py-16 lg:px-24 lg:py-24">
         <div className="text-center">
-          <Eyebrow>How It Works</Eyebrow>
+          <Eyebrow>Getting Started</Eyebrow>
           <h2 className={`${H2} mx-auto mt-6 max-w-3xl`} data-split>
             Set Up In Four Steps.
           </h2>
         </div>
-        <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {processSteps.map((p) => (
-            <article key={p.step} data-reveal className={`${CARD} p-8`}>
-              <p className="font-mono text-sm text-white/40">{p.step}</p>
-              <h3 className="mt-8 text-2xl sm:mt-16 font-medium tracking-tight text-white">{p.title}</h3>
-              <p className={`mt-3 leading-relaxed ${MUTED}`}>{p.body}</p>
+        <div className="mx-auto mt-12 max-w-3xl">
+          {processSteps.map((p, i) => (
+            <article
+              key={p.step}
+              data-stack-card
+              className="sticky mb-6 overflow-hidden rounded-3xl border border-white/15 bg-[#0b0b12]/90 p-7 shadow-[inset_0_1px_0_rgba(255,255,255,0.14),0_-12px_50px_rgba(0,0,0,0.55)] backdrop-blur-2xl sm:p-10"
+              style={{ top: `calc(104px + ${i * 14}px)` }}
+            >
+              <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-indigo-500/70 via-pink-500/70 to-orange-500/70" aria-hidden="true" />
+              <div className="flex items-start justify-between gap-6">
+                <div>
+                  <h3 className="text-2xl font-medium tracking-tight text-white sm:text-3xl">{p.title}</h3>
+                  <p className={`mt-3 max-w-xl leading-relaxed ${MUTED}`}>{p.body}</p>
+                </div>
+                <p className="text-sunset shrink-0 font-mono text-5xl font-bold leading-none sm:text-6xl">{p.step}</p>
+              </div>
             </article>
           ))}
         </div>
