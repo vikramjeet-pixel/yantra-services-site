@@ -11,7 +11,7 @@ const TOOLS = [
 type ToolId = (typeof TOOLS)[number]["id"];
 
 const inputCls =
-  "w-full rounded-lg border border-white/12 bg-black/60 px-4 py-3 text-white outline-none transition placeholder:text-white/30 focus:border-pink-400/60";
+  "w-full rounded-lg border border-white/12 bg-white/[0.05] px-4 py-3 backdrop-blur text-white outline-none transition placeholder:text-white/30 focus:border-pink-400/60";
 const labelCls = "mb-2 block font-mono text-[11px] uppercase tracking-[0.2em] text-white/50";
 
 function Slider({
@@ -150,7 +150,7 @@ function SampleAgent() {
           in any language, and sends every order straight to you.
         </p>
       </div>
-      <div className="min-h-[320px] rounded-2xl border border-white/12 bg-black/60 p-6 backdrop-blur sm:p-8">
+      <div className="min-h-[320px] rounded-2xl border border-white/15 bg-white/[0.05] shadow-[inset_0_1px_0_rgba(255,255,255,0.12),0_18px_40px_rgba(0,0,0,0.35)] backdrop-blur-xl p-6 sm:p-8">
         <div className="mb-6 flex items-center justify-between">
           <p className="font-mono text-[11px] uppercase tracking-[0.24em] text-white/50">
             {"{ Live Call — Sample }"}
@@ -230,7 +230,7 @@ function WhatsAppSimulator() {
             <button
               key={s.q} onClick={() => run(i)}
               className={`w-full rounded-xl border px-5 py-4 text-left transition ${
-                picked === i ? "border-pink-400/60 bg-pink-500/10 text-white" : "border-white/12 bg-black/50 text-white/70 hover:bg-white/[0.05]"
+                picked === i ? "border-pink-400/60 bg-pink-500/10 text-white" : "border-white/15 bg-white/[0.04] backdrop-blur text-white/70 hover:bg-white/[0.05]"
               }`}
             >
               “{s.q}”
@@ -282,7 +282,7 @@ function SupplierChase() {
           <Slider label="Days late" value={days} min={1} max={14} format={(v) => `${v} days`} onChange={setDays} />
         </div>
       </div>
-      <div className="rounded-2xl border border-white/12 bg-black/60 p-6 backdrop-blur sm:p-8">
+      <div className="rounded-2xl border border-white/15 bg-white/[0.05] shadow-[inset_0_1px_0_rgba(255,255,255,0.12),0_18px_40px_rgba(0,0,0,0.35)] backdrop-blur-xl p-6 sm:p-8">
         <p className="mb-5 font-mono text-[11px] uppercase tracking-[0.24em] text-white/50">
           {"{ The message Yantra sends for you }"}
         </p>
@@ -315,14 +315,14 @@ export default function Tools() {
             className={`inline-flex h-12 items-center gap-2.5 rounded-lg border px-3 font-mono text-[11px] sm:px-5 sm:text-[12px] font-bold uppercase tracking-[0.14em] transition ${
               active === t.id
                 ? "border-transparent bg-white text-black"
-                : "border-white/15 bg-black/50 text-white/70 hover:bg-white/[0.06] hover:text-white"
+                : "border-white/15 bg-white/[0.04] backdrop-blur text-white/70 hover:bg-white/[0.06] hover:text-white"
             }`}
           >
             <span aria-hidden="true">{t.icon}</span> {t.label}
           </button>
         ))}
       </div>
-      <div className="mt-6 rounded-3xl border border-white/12 bg-white/[0.03] p-5 backdrop-blur sm:p-10">
+      <div className="mt-6 rounded-3xl border border-white/15 bg-white/[0.05] shadow-[inset_0_1px_0_rgba(255,255,255,0.12),0_18px_40px_rgba(0,0,0,0.35)] backdrop-blur-xl p-5 sm:p-10">
         {active === "loss" && <LossCalculator />}
         {active === "agent" && <SampleAgent />}
         {active === "whatsapp" && <WhatsAppSimulator />}

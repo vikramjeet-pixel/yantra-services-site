@@ -8,7 +8,7 @@ import { faqs, processSteps, services } from "@/lib/content";
 
 const MUTED = "text-white/55";
 const CARD =
-  "spotlight relative overflow-hidden rounded-xl border border-white/10 bg-[#0a0a0d] transition duration-500 hover:border-white/20";
+  "spotlight relative overflow-hidden rounded-2xl border border-white/15 bg-white/[0.05] shadow-[inset_0_1px_0_rgba(255,255,255,0.12),0_18px_40px_rgba(0,0,0,0.35)] backdrop-blur-xl transition duration-500 hover:border-white/30";
 const H2 = "text-[2rem] font-medium sm:text-5xl lg:text-6xl leading-[1.04] tracking-[-0.02em] text-white";
 
 function Eyebrow({ children }: { children: React.ReactNode }) {
@@ -59,7 +59,7 @@ export default function Home() {
 
       {/* ---------- Floating nav ---------- */}
       <header className="fixed inset-x-3 top-3 z-50 sm:inset-x-4 sm:top-4">
-        <div className="mx-auto flex h-[68px] max-w-[1600px] items-center justify-between rounded-[10px] border border-white/10 bg-black/35 px-5 backdrop-blur-md sm:px-7">
+        <div className="mx-auto flex h-[68px] max-w-[1600px] items-center justify-between rounded-[10px] border border-white/15 bg-white/[0.05] px-5 shadow-[inset_0_1px_0_rgba(255,255,255,0.12)] backdrop-blur-xl sm:px-7">
           <a href="#top" className="flex items-center gap-3" aria-label={`${brand.name} home`}>
             <LogoMark />
             <span className="text-lg font-medium tracking-tight text-white max-sm:hidden">
@@ -189,9 +189,9 @@ export default function Home() {
             Six Ways Your Business Runs Itself.
           </h2>
         </div>
-        <div className="mt-10 grid gap-4 lg:grid-cols-2">
+        <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {services.map((s) => (
-            <article key={s.id} data-reveal className={`${CARD} group p-6 sm:p-10`}>
+            <article key={s.id} data-reveal className="group relative overflow-hidden rounded-2xl border border-white/15 bg-white/[0.05] p-6 shadow-[inset_0_1px_0_rgba(255,255,255,0.12),0_18px_40px_rgba(0,0,0,0.35)] backdrop-blur-xl transition duration-500 hover:-translate-y-1 hover:border-white/30 hover:bg-white/[0.08]">
               <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-indigo-500/60 via-pink-500/60 to-orange-500/60 opacity-60 transition group-hover:opacity-100" aria-hidden="true" />
               <div className="flex items-start justify-between gap-6">
                 <p className="font-mono text-[10px] font-medium uppercase leading-relaxed tracking-[0.16em] text-white/45 sm:text-[11px] sm:tracking-[0.24em]">
@@ -201,23 +201,12 @@ export default function Home() {
                 </p>
                 <span className="shrink-0 whitespace-nowrap font-mono text-sm text-white/35">{s.index} / 06</span>
               </div>
-              <h3 className="mt-8 max-w-md text-3xl font-medium leading-[1.1] tracking-tight text-white sm:text-4xl">
+              <h3 className="mt-5 text-[1.35rem] font-medium leading-[1.15] tracking-tight text-white">
                 {s.headline}
               </h3>
-              <p className={`mt-4 leading-relaxed ${MUTED}`}>{s.body}</p>
-              <p className="mt-6 border-l-2 border-pink-500/70 pl-4 text-[15px] leading-relaxed text-white/75">
+              <p className="mt-3 text-sm leading-relaxed text-white/65">
                 {s.whyPays}
               </p>
-              <ul className="mt-7 flex flex-wrap gap-2">
-                {s.points.map((p) => (
-                  <li
-                    key={p}
-                    className="rounded-md border border-white/10 bg-black/50 px-3 py-1.5 font-mono text-[11px] uppercase tracking-[0.13em] text-white/70"
-                  >
-                    {p}
-                  </li>
-                ))}
-              </ul>
             </article>
           ))}
         </div>
@@ -256,11 +245,11 @@ export default function Home() {
               key={f.q}
               open={i === 0}
               data-reveal
-              className="group rounded-xl border border-white/10 bg-[#0a0a0d] p-7"
+              className="group rounded-2xl border border-white/15 bg-white/[0.05] shadow-[inset_0_1px_0_rgba(255,255,255,0.12),0_18px_40px_rgba(0,0,0,0.35)] backdrop-blur-xl p-6 transition duration-500 hover:border-white/30"
             >
               <summary className="cursor-pointer list-none text-xl font-medium leading-snug tracking-tight text-white [&::-webkit-details-marker]:hidden">
                 {f.q}
-                <span className="mt-6 flex items-center justify-between rounded-lg border border-white/10 bg-black/60 px-4 py-3 font-mono text-[11px] uppercase tracking-[0.2em] text-white/55">
+                <span className="mt-6 flex items-center justify-between rounded-lg border border-white/15 bg-white/[0.05] px-4 py-3 backdrop-blur font-mono text-[11px] uppercase tracking-[0.2em] text-white/55">
                   <span className="group-open:hidden">Show Answer</span>
                   <span className="hidden group-open:inline">Hide Answer</span>
                   <span className="text-base transition group-open:rotate-45" aria-hidden="true">
@@ -295,7 +284,7 @@ export default function Home() {
             </div>
             <div
               data-reveal
-              className="mt-10 rounded-xl border border-white/12 bg-black/70 p-7 backdrop-blur-xl sm:p-10"
+              className="mt-10 rounded-2xl border border-white/15 bg-white/[0.05] shadow-[inset_0_1px_0_rgba(255,255,255,0.12),0_18px_40px_rgba(0,0,0,0.35)] backdrop-blur-xl p-6 sm:p-10"
             >
               <DemoForm />
             </div>

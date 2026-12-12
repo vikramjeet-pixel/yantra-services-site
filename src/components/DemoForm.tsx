@@ -42,7 +42,7 @@ export default function DemoForm() {
   }
 
   const inputCls =
-    "w-full rounded-xl border border-white/15 bg-black/50 px-4 py-3 text-white placeholder:text-white/30 outline-none transition focus:border-violet-400 focus:ring-2 focus:ring-violet-500/30 [&>option]:bg-[#101418]";
+    "w-full rounded-xl border border-white/15 bg-white/[0.05] px-4 py-3 backdrop-blur text-white placeholder:text-white/30 outline-none transition focus:border-violet-400 focus:ring-2 focus:ring-violet-500/30 [&>option]:bg-[#101418]";
 
   return (
     <form onSubmit={onSubmit} className="grid gap-4 sm:grid-cols-2" noValidate={false}>

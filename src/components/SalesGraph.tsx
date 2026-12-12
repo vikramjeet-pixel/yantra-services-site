@@ -250,7 +250,7 @@ export default function SalesGraph({ compact = false }: { compact?: boolean }) {
         ].map((s) => (
           <div
             key={s.label}
-            className={`rounded-xl border border-white/12 bg-black/60 backdrop-blur ${compact ? "px-3 py-3 sm:px-4 sm:py-4" : "px-5 py-5"}`}
+            className={`rounded-2xl border border-white/15 bg-white/[0.05] shadow-[inset_0_1px_0_rgba(255,255,255,0.12),0_18px_40px_rgba(0,0,0,0.35)] backdrop-blur-xl ${compact ? "px-3 py-3 sm:px-4 sm:py-4" : "px-5 py-5"}`}
           >
             <p className="font-mono text-[10px] uppercase tracking-[0.22em] text-white/45 sm:text-[11px]">
               {s.label}
@@ -261,7 +261,7 @@ export default function SalesGraph({ compact = false }: { compact?: boolean }) {
           </div>
         ))}
       </div>
-      <div className={`rounded-xl border border-white/12 bg-black/60 backdrop-blur ${compact ? "mt-2 p-2 sm:mt-3 sm:p-4" : "mt-4 p-4 sm:p-6"}`}>
+      <div className={`rounded-2xl border border-white/15 bg-white/[0.05] shadow-[inset_0_1px_0_rgba(255,255,255,0.12),0_18px_40px_rgba(0,0,0,0.35)] backdrop-blur-xl ${compact ? "mt-2 p-2 sm:mt-3 sm:p-4" : "mt-4 p-4 sm:p-6"}`}>
         <div className="flex flex-wrap items-center gap-x-6 gap-y-1 px-1 pb-1 font-mono text-[10px] uppercase tracking-[0.2em] text-white/50">
           <span className="flex items-center gap-2">
             <span className="inline-block h-[3px] w-7 rounded-full bg-gradient-to-r from-indigo-400 via-pink-500 to-orange-400" />
