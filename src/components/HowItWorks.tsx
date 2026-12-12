@@ -63,7 +63,62 @@ export default function HowItWorks() {
 
   useEffect(() => {
     if (!root.current) return;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+    // Connector lines: measured live so each line runs from the card edge
+    // to the actual tip of its plate (plates move with spread + float).
+    const grid = root.current.querySelector<HTMLElement>("[data-how-grid]");
+    const svg = root.current.querySelector<SVGSVGElement>("[data-connectors]");
+    let raf = 0;
+    let visible = false;
+    const drawConnectors = () => {
+      if (!grid || !svg) return;
+      const g = grid.getBoundingClientRect();
+      svg.setAttribute("viewBox", `0 0 ${g.width} ${g.height}`);
+      const cards = grid.querySelectorAll<HTMLElement>("[data-layer-card]");
+      const plates = grid.querySelectorAll<HTMLElement>("[data-plate]");
+      cards.forEach((card, i) => {
+        const plate = plates[i];
+        const line = svg.querySelector<SVGPolylineElement>(`[data-line="${i}"]`);
+        const dot = svg.querySelector<SVGCircleElement>(`[data-dot="${i}"]`);
+        if (!plate || !line || !dot) return;
+        const c = card.getBoundingClientRect();
+        const p = plate.getBoundingClientRect();
+        const left = card.dataset.layerCard === "left";
+        const x1 = (left ? c.right : c.left) - g.left;
+        const y1 = c.top + c.height / 2 - g.top;
+        // Diamond plate tip = side midpoint of its bounding box.
+        const x2 = (left ? p.left : p.right) - g.left;
+        const y2 = p.top + p.height / 2 - g.top;
+        const midX = x1 + (x2 - x1) * 0.45;
+        line.setAttribute("points", `${x1},${y1} ${midX},${y1} ${x2},${y2}`);
+        dot.setAttribute("cx", `${x2}`);
+        dot.setAttribute("cy", `${y2}`);
+      });
+    };
+    const loop = () => {
+      drawConnectors();
+      if (visible) raf = requestAnimationFrame(loop);
+    };
+    const io = new IntersectionObserver(
+      ([entry]) => {
+        visible = entry.isIntersecting;
+        cancelAnimationFrame(raf);
+        if (visible) loop();
+        else drawConnectors();
+      },
+      { rootMargin: "120px" },
+    );
+    if (grid) io.observe(grid);
+    drawConnectors();
+    window.addEventListener("resize", drawConnectors);
+
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      return () => {
+        io.disconnect();
+        cancelAnimationFrame(raf);
+        window.removeEventListener("resize", drawConnectors);
+      };
+    }
     gsap.registerPlugin(ScrollTrigger);
     const ctx = gsap.context(() => {
       // Plates start compressed, separate as the section scrolls into view.
@@ -100,7 +155,12 @@ export default function HowItWorks() {
         );
       });
     }, root);
-    return () => ctx.revert();
+    return () => {
+      ctx.revert();
+      io.disconnect();
+      cancelAnimationFrame(raf);
+      window.removeEventListener("resize", drawConnectors);
+    };
   }, []);
 
   return (
@@ -123,7 +183,7 @@ export default function HowItWorks() {
         see the summary at the top.
       </p>
 
-      <div className="mt-12 grid items-center gap-5 lg:mt-16 lg:grid-cols-[1fr_auto_1fr] lg:grid-rows-4 lg:gap-x-16 lg:gap-y-6">
+      <div data-how-grid className="relative mt-12 grid items-center gap-5 lg:mt-16 lg:grid-cols-[1fr_auto_1fr] lg:grid-rows-4 lg:gap-x-16 lg:gap-y-6">
         {/* Isometric layered stack */}
         <div
           className="relative mx-auto flex h-[400px] w-full max-w-[420px] items-center justify-center sm:h-[460px] lg:col-start-2 lg:row-span-4 lg:h-[620px] lg:w-[440px] lg:max-w-none"
@@ -146,6 +206,7 @@ export default function HowItWorks() {
               {LAYERS.map((layer, i) => (
                 <div
                   key={layer.n}
+                  data-plate
                   className={`absolute inset-0 overflow-hidden rounded-[22px] border ${
                     i === 3 ? "border-white/70" : "border-white/25"
                   } ${layer.surface} shadow-[0_30px_60px_rgba(0,0,0,0.55),inset_0_1px_0_rgba(255,255,255,0.35)]`}
@@ -186,21 +247,6 @@ export default function HowItWorks() {
               layer.side === "left" ? "lg:col-start-1" : "lg:col-start-3"
             } ${layer.row}`}
           >
-            {/* Connector dot + line toward the stack (desktop) */}
-            <span
-              aria-hidden="true"
-              className={`absolute top-1/2 hidden h-px w-14 bg-gradient-to-r lg:block ${
-                layer.side === "left"
-                  ? "-right-14 from-white/40 to-white/5"
-                  : "-left-14 from-white/5 to-white/40"
-              }`}
-            >
-              <span
-                className={`absolute top-1/2 h-2 w-2 -translate-y-1/2 rounded-full bg-white shadow-[0_0_10px_rgba(255,255,255,0.9)] ${
-                  layer.side === "left" ? "-right-1" : "-left-1"
-                }`}
-              />
-            </span>
             <div className="flex items-center justify-between gap-4">
               <span className="rounded-sm bg-white px-2 py-0.5 font-mono text-[11px] font-bold uppercase tracking-[0.18em] text-black">
                 {layer.n}
@@ -217,6 +263,31 @@ export default function HowItWorks() {
             </p>
           </article>
         ))}
+
+        {/* Measured connector lines: card edge -> plate tip (desktop) */}
+        <svg
+          data-connectors
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 z-[5] hidden h-full w-full lg:block"
+          fill="none"
+        >
+          {LAYERS.map((layer, i) => (
+            <g key={layer.n}>
+              <polyline
+                data-line={i}
+                stroke="rgba(255,255,255,0.38)"
+                strokeWidth="1"
+                strokeLinejoin="round"
+              />
+              <circle
+                data-dot={i}
+                r="4"
+                fill="#fff"
+                style={{ filter: "drop-shadow(0 0 6px rgba(255,255,255,0.95))" }}
+              />
+            </g>
+          ))}
+        </svg>
       </div>
     </section>
   );

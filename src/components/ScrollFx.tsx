@@ -109,6 +109,10 @@ export default function ScrollFx() {
 
     // Process stacking cards: previous card scales down as the next covers it
     const stackCards = gsap.utils.toArray<HTMLElement>("[data-stack-card]");
+    // A card only scales/dims once the NEXT card's top edge reaches this
+    // card's bottom edge (i.e. it is actually being covered), finishing
+    // when the next card sticks. Until then it stays fully bright, and
+    // the incoming/topmost card is never dimmed.
     const stackTriggers = stackCards.slice(0, -1).map((card, i) =>
       gsap.to(card, {
         scale: 0.94,
@@ -117,9 +121,12 @@ export default function ScrollFx() {
         ease: "none",
         scrollTrigger: {
           trigger: stackCards[i + 1],
-          start: "top bottom",
-          end: "top top+=140",
+          // Card i sticks at top:104+i*14; covering starts when the next
+          // card top hits its bottom edge, ends at next card's sticky top.
+          start: () => `top ${104 + i * 14 + card.offsetHeight}`,
+          end: () => `top ${104 + (i + 1) * 14}`,
           scrub: true,
+          invalidateOnRefresh: true,
         },
       }),
     );
