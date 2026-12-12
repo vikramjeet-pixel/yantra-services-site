@@ -49,7 +49,7 @@ function LossCalculator() {
   }, [calls, missed, order, conv]);
   const gbp = (v: number) => "£" + Math.round(v).toLocaleString("en-GB");
   return (
-    <div className="grid gap-10 lg:grid-cols-2">
+    <div className="grid gap-8 lg:grid-cols-2 lg:gap-10">
       <div className="space-y-7">
         <Slider label="Calls + WhatsApps per day" value={calls} min={5} max={150} format={(v) => `${v}/day`} onChange={setCalls} />
         <Slider label="Missed or answered late" value={missed} min={5} max={80} format={(v) => `${v}%`} onChange={setMissed} />
@@ -60,7 +60,7 @@ function LossCalculator() {
         <p className="font-mono text-[11px] uppercase tracking-[0.24em] text-orange-300/90">
           You are likely losing
         </p>
-        <p className="mt-3 text-6xl font-medium tracking-tight text-white sm:text-7xl">{gbp(r.monthly)}</p>
+        <p className="mt-3 text-5xl font-medium tracking-tight text-white sm:text-7xl">{gbp(r.monthly)}</p>
         <p className="mt-2 text-lg text-white/60">
           every month — <span className="text-white">{gbp(r.yearly)} a year</span>
         </p>
@@ -131,7 +131,7 @@ function SampleAgent() {
   };
 
   return (
-    <div className="grid gap-10 lg:grid-cols-[1fr_1.15fr]">
+    <div className="grid gap-8 lg:grid-cols-[1fr_1.15fr] lg:gap-10">
       <div>
         <label className={labelCls} htmlFor="shop-name">Your shop name</label>
         <input id="shop-name" className={inputCls} placeholder="e.g. FreshMart Supermarket" value={name} onChange={(e) => setName(e.target.value)} maxLength={48} />
@@ -222,7 +222,7 @@ function WhatsAppSimulator() {
   useEffect(() => { run(0); return () => { if (timer.current) clearInterval(timer.current); }; }, []);
 
   return (
-    <div className="grid gap-10 lg:grid-cols-[1fr_1.15fr]">
+    <div className="grid gap-8 lg:grid-cols-[1fr_1.15fr] lg:gap-10">
       <div>
         <p className={labelCls}>Pick a customer message</p>
         <div className="space-y-3">
@@ -272,7 +272,7 @@ function SupplierChase() {
   const [copied, setCopied] = useState(false);
   const msg = `Hello ${supplier.trim() || "team"}, the ${item.trim() || "delivery"} is now ${days} day${days === 1 ? "" : "s"} late and our shelves are running empty. Please confirm today — what time will the delivery arrive, and will the price stay the same? If it cannot arrive today, please tell me now so I can order elsewhere. Thank you.`;
   return (
-    <div className="grid gap-10 lg:grid-cols-2">
+    <div className="grid gap-8 lg:grid-cols-2 lg:gap-10">
       <div>
         <label className={labelCls} htmlFor="sup-name">Supplier name</label>
         <input id="sup-name" className={inputCls} placeholder="e.g. City Wholesale" value={supplier} onChange={(e) => setSupplier(e.target.value)} maxLength={48} />
@@ -308,11 +308,11 @@ export default function Tools() {
   const [active, setActive] = useState<ToolId>("loss");
   return (
     <div>
-      <div className="flex flex-wrap gap-2.5" role="tablist" aria-label="Interactive tools">
+      <div className="grid grid-cols-2 gap-2.5 lg:flex lg:flex-wrap" role="tablist" aria-label="Interactive tools">
         {TOOLS.map((t) => (
           <button
             key={t.id} role="tab" aria-selected={active === t.id} onClick={() => setActive(t.id)}
-            className={`inline-flex h-12 items-center gap-2.5 rounded-lg border px-5 font-mono text-[12px] font-bold uppercase tracking-[0.14em] transition ${
+            className={`inline-flex h-12 items-center gap-2.5 rounded-lg border px-3 font-mono text-[11px] sm:px-5 sm:text-[12px] font-bold uppercase tracking-[0.14em] transition ${
               active === t.id
                 ? "border-transparent bg-white text-black"
                 : "border-white/15 bg-black/50 text-white/70 hover:bg-white/[0.06] hover:text-white"
@@ -322,7 +322,7 @@ export default function Tools() {
           </button>
         ))}
       </div>
-      <div className="mt-6 rounded-3xl border border-white/12 bg-white/[0.03] p-6 backdrop-blur sm:p-10">
+      <div className="mt-6 rounded-3xl border border-white/12 bg-white/[0.03] p-5 backdrop-blur sm:p-10">
         {active === "loss" && <LossCalculator />}
         {active === "agent" && <SampleAgent />}
         {active === "whatsapp" && <WhatsAppSimulator />}

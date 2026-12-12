@@ -51,10 +51,9 @@ export default function SalesGraph({ compact = false }: { compact?: boolean }) {
         return;
       }
       if (!start) start = now;
-      const cycle = 7000;
-      const elapsed = reduced ? cycle : (now - start) % cycle;
-      const drawP = ease(Math.min(1, elapsed / 3600)); // line draw-in
-      const holdFade = elapsed > 6200 ? 1 - (elapsed - 6200) / 800 : 1;
+      const elapsed = reduced ? 99999 : now - start;
+      const drawP = ease(Math.min(1, elapsed / 3600)); // rises once, then stays
+      const holdFade = 1;
 
       ctx.clearRect(0, 0, w, h);
       const padL = 40;
@@ -216,7 +215,7 @@ export default function SalesGraph({ compact = false }: { compact?: boolean }) {
       if (ordersRef.current) ordersRef.current.textContent = orders.toLocaleString("en-GB");
       if (callsRef.current) callsRef.current.textContent = `${calls}%`;
 
-      if (!reduced) raf = requestAnimationFrame(draw);
+      if (!reduced && elapsed < 4200) raf = requestAnimationFrame(draw);
     };
 
     const io = new IntersectionObserver(

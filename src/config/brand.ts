@@ -10,12 +10,7 @@ export const brand = {
   tagline: "AI agents that run your business operations.",
   description:
     "Yantra builds AI voice agents, WhatsApp agents, automations, websites and internal systems for businesses worldwide. Book a free demo.",
-  founder: {
-    name: "Vikramjeet Singh",
-    role: "AI Engineer",
-    location: "Birmingham, UK",
-    reach: "Working with businesses worldwide",
-  },
+  founder: { location: "Birmingham, UK" },
   cta: {
     primary: "Book a free demo",
     secondary: "See what we build",
