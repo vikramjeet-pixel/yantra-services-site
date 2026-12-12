@@ -162,7 +162,7 @@ export default function SalesGraph({ compact = false }: { compact?: boolean }) {
       ctx.setLineDash([]);
       ctx.fillStyle = "rgba(255,255,255,0.65)";
       ctx.textAlign = "left";
-      ctx.fillText("YANTRA GOES LIVE", lx + 8, padT - 12);
+      ctx.fillText("YANTRA GOES LIVE", lx + 10, padT + 16);
       void ly;
 
       // Data dots
