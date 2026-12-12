@@ -104,11 +104,11 @@ function SampleAgent() {
   const play = () => {
     const shop = name.trim() || "Your Shop";
     const script = [
-      { who: "Agent", text: `Sat Sri Akal, welcome to ${shop}. How can I help you today?` },
-      { who: "Customer", text: type.includes("Restaurant") ? "Bhai, ek chicken burger meal order karna hai." : "Bhai, 10 kilo atta bhej do, rate bhi bata do." },
+      { who: "Agent", text: `Hello, welcome to ${shop}. How can I help you today?` },
+      { who: "Customer", text: type.includes("Restaurant") ? "Hi, I would like to order a chicken burger meal please." : "Hi, I would like to order 10kg flour, and could you tell me the price?" },
       { who: "Agent", text: type.includes("Restaurant")
-        ? "Bilkul. Chicken burger meal confirm kar diya hai. Pickup 20 minute mein ready hoga. Kuch aur?"
-        : "Bilkul, order confirm ho gaya hai. Kal subah delivery ho jayegi. Kuch aur chahiye?" },
+        ? "Of course. Your chicken burger meal is confirmed and will be ready for pickup in 20 minutes. Anything else?"
+        : "Of course, your order is confirmed and will be delivered tomorrow morning. Anything else I can help with?" },
       { who: "Owner", text: `📩 New order at ${shop} — confirmed by Yantra, summary sent to you.` },
     ];
     timers.current.forEach(clearTimeout);
@@ -134,7 +134,7 @@ function SampleAgent() {
     <div className="grid gap-10 lg:grid-cols-[1fr_1.15fr]">
       <div>
         <label className={labelCls} htmlFor="shop-name">Your shop name</label>
-        <input id="shop-name" className={inputCls} placeholder="e.g. Star Supermarket" value={name} onChange={(e) => setName(e.target.value)} maxLength={48} />
+        <input id="shop-name" className={inputCls} placeholder="e.g. FreshMart Supermarket" value={name} onChange={(e) => setName(e.target.value)} maxLength={48} />
         <label className={`${labelCls} mt-6`} htmlFor="shop-type">Type of business</label>
         <select id="shop-type" className={inputCls} value={type} onChange={(e) => setType(e.target.value)}>
           {SHOP_TYPES.map((t) => <option key={t} className="bg-neutral-900">{t}</option>)}
@@ -191,9 +191,9 @@ function SampleAgent() {
 }
 
 const WA_SCENARIOS = [
-  { q: "Bhai, atta ka rate kya hai?", a: "Sat Sri Akal! Aashirwad Atta 10kg ka rate confirm karke abhi batata hoon. Order karna hai to bas bol dijiye, delivery kal subah ho jayegi. 🙏" },
+  { q: "Hi, how much is the 10kg flour?", a: "Hello! I will confirm the price for the 10kg flour right away. If you would like to order, just say the word and delivery will be tomorrow morning." },
   { q: "Do you deliver to Coventry?", a: "Yes, we deliver across Coventry. Orders over £59.99 get free delivery, usually within 2–4 working days. Want me to take your order here?" },
-  { q: "Meri delivery kab aayegi?", a: "Aapka order confirm hai aur kal subah delivery ke liye nikal jayega. Owner ko bhi summary bhej di hai. Kuch aur chahiye to yahin likh dijiye." },
+  { q: "When will my delivery arrive?", a: "Your order is confirmed and will be out for delivery tomorrow morning. The owner has also received a summary. Anything else, just message here." },
   { q: "Table for 4 tonight?", a: "Of course — table for 4 tonight is noted. What time suits you, and is there a name for the booking?" },
 ];
 
@@ -270,14 +270,14 @@ function SupplierChase() {
   const [item, setItem] = useState("");
   const [days, setDays] = useState(2);
   const [copied, setCopied] = useState(false);
-  const msg = `Sat Sri Akal ${supplier.trim() || "bhai"}, ${item.trim() || "delivery"} ${days} din se late hai aur shelves khaali ho rahi hain. Aaj confirm kar do — delivery kis time aayegi, aur rate wahi purana rahega? Agar aaj nahi ho sakta to abhi bata do, main dusre supplier se manga lunga. Dhanyavaad.`;
+  const msg = `Hello ${supplier.trim() || "team"}, the ${item.trim() || "delivery"} is now ${days} day${days === 1 ? "" : "s"} late and our shelves are running empty. Please confirm today — what time will the delivery arrive, and will the price stay the same? If it cannot arrive today, please tell me now so I can order elsewhere. Thank you.`;
   return (
     <div className="grid gap-10 lg:grid-cols-2">
       <div>
         <label className={labelCls} htmlFor="sup-name">Supplier name</label>
-        <input id="sup-name" className={inputCls} placeholder="e.g. Sharma Wholesale" value={supplier} onChange={(e) => setSupplier(e.target.value)} maxLength={48} />
+        <input id="sup-name" className={inputCls} placeholder="e.g. City Wholesale" value={supplier} onChange={(e) => setSupplier(e.target.value)} maxLength={48} />
         <label className={`${labelCls} mt-6`} htmlFor="sup-item">What is late?</label>
-        <input id="sup-item" className={inputCls} placeholder="e.g. Atta 10kg × 40 bags" value={item} onChange={(e) => setItem(e.target.value)} maxLength={64} />
+        <input id="sup-item" className={inputCls} placeholder="e.g. Flour 10kg × 40 bags" value={item} onChange={(e) => setItem(e.target.value)} maxLength={64} />
         <div className="mt-7">
           <Slider label="Days late" value={days} min={1} max={14} format={(v) => `${v} days`} onChange={setDays} />
         </div>

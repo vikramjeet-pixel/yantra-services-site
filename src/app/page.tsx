@@ -58,7 +58,7 @@ const REVIEWS = [
   },
   {
     quote:
-      "It answers in Punjabi when the customer speaks Punjabi. That one thing changed how our regulars order.",
+      "It answers in the customer's own language, automatically. That one thing changed how our regulars order.",
     role: "Supermarket Owner",
     place: "Birmingham · Example",
     tint: "bg-[#12100d]",

@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 
 const EVENTS = [
-  { time: "02:14", tag: "VOICE", text: "Inbound call answered in Punjabi → order taken, logged to sheet" },
+  { time: "02:14", tag: "VOICE", text: "Inbound call answered in the caller's language → order taken, logged to sheet" },
   { time: "02:15", tag: "WHATSAPP", text: "Repeat customer messaged → order confirmed in 8 seconds" },
   { time: "02:17", tag: "AUTO", text: "Sales PDF parsed → 214 rows synced to Google Sheets" },
   { time: "02:19", tag: "VOICE", text: "Supplier chased → delivery confirmed for 7:00 am" },
