@@ -313,7 +313,7 @@ export default function HowItWorks() {
           <article
             key={layer.n}
             data-layer-card={layer.side}
-            className={`relative hidden max-h-full w-full max-w-[350px] self-center overflow-hidden rounded-2xl border border-white/15 lg:block bg-white/[0.05] p-5 shadow-[inset_0_1px_0_rgba(255,255,255,0.12),0_18px_40px_rgba(0,0,0,0.35)] backdrop-blur-xl transition duration-500 hover:border-white/30 ${
+            className={`relative hidden w-full max-w-[350px] self-center overflow-hidden rounded-2xl border border-white/15 lg:block bg-white/[0.05] p-5 pb-6 shadow-[inset_0_1px_0_rgba(255,255,255,0.12),0_18px_40px_rgba(0,0,0,0.35)] backdrop-blur-xl transition duration-500 hover:border-white/30 ${
               layer.side === "left" ? "lg:col-start-1 lg:justify-self-start" : "lg:col-start-3 lg:justify-self-end"
             } ${layer.row}`}
           >
