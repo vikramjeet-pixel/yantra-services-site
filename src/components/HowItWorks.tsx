@@ -129,38 +129,49 @@ export default function HowItWorks() {
     }
     gsap.registerPlugin(ScrollTrigger);
     const ctx = gsap.context(() => {
-      // Plates start compressed, separate as the section scrolls into view.
-      const state = { spread: 16 };
+      const state = { spread: 8 };
       const stack = root.current?.querySelector<HTMLElement>("[data-stack]");
       const apply = () =>
         stack?.style.setProperty("--spread", `${state.spread}px`);
       apply();
-      gsap.to(state, {
-        spread: 62,
-        ease: "none",
-        onUpdate: apply,
+      const tl = gsap.timeline({
+        defaults: { ease: "power2.inOut" },
         scrollTrigger: {
-          trigger: root.current,
-          start: "top 82%",
-          end: "center 55%",
-          scrub: 0.6,
+          trigger: "[data-how-grid]",
+          start: "top 14%",
+          end: "+=115%",
+          scrub: 0.7,
+          pin: true,
+          anticipatePin: 1,
         },
       });
-      // Side cards slide in from their own side.
-      gsap.utils.toArray<HTMLElement>("[data-layer-card]").forEach((card) => {
+      // 1) Logo outline in frame
+      tl.set("[data-intro]", { opacity: 1 })
+        .set("[data-layer-card]", { opacity: 0 })
+        .set("[data-mobile-labels], [data-mobile-mini]", { opacity: 0, y: 16 })
+        .fromTo("[data-stack]",
+          { rotationX: 18, rotationZ: -14, scale: 0.72, opacity: 0 },
+          { rotationX: 56, rotationZ: -45, scale: 1, opacity: 1, duration: 1.6 }, 0.9)
+        // 2) Outline fills with gradient light
+        .to("[data-logo-fill]", { opacity: 1, duration: 0.8 }, 0.15)
+        .to("[data-intro-frame]", {
+          scale: 1.35,
+          borderColor: "rgba(255,255,255,0.55)",
+          boxShadow: "0 0 90px rgba(236,72,153,0.45), inset 0 0 60px rgba(99,102,241,0.25)",
+          duration: 0.8,
+        }, 0.15)
+        // 3) Frame expands/fades as plate tilts isometric
+        .to("[data-intro]", { opacity: 0, scale: 1.12, duration: 0.7 }, 0.95)
+        // 4) Layers separate
+        .to(state, { spread: 62, duration: 1.1, onUpdate: apply }, 1.5)
+        // 5) Cards / mobile labels appear
+        .to("[data-layer-card]", { opacity: 1, duration: 0.7, stagger: 0.12 }, 2.0)
+        .to("[data-mobile-labels], [data-mobile-mini]",
+          { opacity: 1, y: 0, duration: 0.7, stagger: 0.12 }, 2.0);
+      // Card slide direction (desktop), tied to same timeline
+      gsap.utils.toArray<HTMLElement>("[data-layer-card]").forEach((card, i) => {
         const fromLeft = card.dataset.layerCard === "left";
-        gsap.fromTo(
-          card,
-          { x: fromLeft ? -56 : 56, opacity: 0, filter: "blur(8px)" },
-          {
-            x: 0,
-            opacity: 1,
-            filter: "blur(0px)",
-            duration: 1,
-            ease: "power3.out",
-            scrollTrigger: { trigger: card, start: "top 88%" },
-          },
-        );
+        tl.fromTo(card, { x: fromLeft ? -48 : 48 }, { x: 0, duration: 0.7 }, 2.0 + i * 0.12);
       });
     }, root);
     return () => {
@@ -192,6 +203,39 @@ export default function HowItWorks() {
       </p>
 
       <div data-how-grid className="relative mt-12 grid items-center gap-5 lg:mt-16 lg:grid-cols-[1fr_auto_1fr] lg:grid-rows-4 lg:gap-x-16 lg:gap-y-6">
+        {/* Pinned intro: logo outline fills, then becomes the top plate */}
+        <div data-intro className="pointer-events-none absolute inset-0 z-20 flex flex-col items-center justify-center opacity-0" aria-hidden="true">
+          <div data-intro-frame className="relative flex h-56 w-56 items-center justify-center rounded-[28px] border border-white/25 bg-white/[0.04] shadow-[inset_0_1px_0_rgba(255,255,255,0.15),0_30px_80px_rgba(0,0,0,0.5)] backdrop-blur-xl sm:h-64 sm:w-64">
+            <span className="absolute left-4 top-3 font-mono text-xs text-white/40">+</span>
+            <span className="absolute right-4 top-3 font-mono text-xs text-white/40">+</span>
+            <span className="absolute bottom-3 left-4 font-mono text-xs text-white/40">+</span>
+            <span className="absolute bottom-3 right-4 font-mono text-xs text-white/40">+</span>
+            <svg width="120" height="120" viewBox="0 0 120 120" fill="none">
+              <defs>
+                <linearGradient id="yantra-fill" x1="0" y1="120" x2="120" y2="0">
+                  <stop offset="0%" stopColor="#f97316" />
+                  <stop offset="50%" stopColor="#ec4899" />
+                  <stop offset="100%" stopColor="#6366f1" />
+                </linearGradient>
+              </defs>
+              <g data-logo-outline stroke="url(#yantra-fill)" strokeWidth="2.5">
+                <rect x="22" y="34" width="18" height="62" rx="3" fill="none" />
+                <rect x="51" y="52" width="18" height="44" rx="3" fill="none" />
+                <rect x="80" y="16" width="18" height="80" rx="3" fill="none" />
+              </g>
+              <g data-logo-fill opacity="0">
+                <rect x="22" y="34" width="18" height="62" rx="3" fill="#fff" />
+                <rect x="51" y="52" width="18" height="44" rx="3" fill="rgba(255,255,255,0.55)" />
+                <rect x="80" y="16" width="18" height="80" rx="3" fill="url(#yantra-fill)" />
+              </g>
+            </svg>
+          </div>
+          <p className="mt-8 font-mono text-[11px] uppercase tracking-[0.34em] text-white/60">
+            Scroll To Continue
+          </p>
+          <span className="mt-3 block h-8 w-px bg-gradient-to-b from-white/60 to-transparent" />
+        </div>
+
         {/* Isometric layered stack */}
         <div
           className="relative mx-auto flex h-[380px] w-full max-w-[460px] items-center justify-start pl-1 sm:h-[460px] sm:justify-center lg:col-start-2 lg:row-span-4 lg:h-[620px] lg:w-[440px] lg:max-w-none lg:pl-0"
@@ -246,7 +290,7 @@ export default function HowItWorks() {
           </div>
 
         {/* Mobile: white label chips beside each plate, same screen */}
-        <div className="pointer-events-none absolute inset-0 lg:hidden" aria-hidden="true">
+        <div data-mobile-labels className="pointer-events-none absolute inset-0 lg:hidden" aria-hidden="true">
           {LAYERS.map((layer) => (
             <div
               key={layer.n}
@@ -290,7 +334,7 @@ export default function HowItWorks() {
         ))}
 
         {/* Mobile: compact descriptions directly under labelled stack */}
-        <div className="grid grid-cols-2 gap-3 lg:hidden">
+        <div data-mobile-mini className="grid grid-cols-2 gap-3 lg:hidden">
           {LAYERS.map((layer) => (
             <div key={layer.n} className="rounded-xl border border-white/15 bg-white/[0.05] p-3.5 backdrop-blur-xl">
               <p className="font-mono text-[10px] font-bold uppercase tracking-[0.14em] text-white/50">{layer.n}</p>
