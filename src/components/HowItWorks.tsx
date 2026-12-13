@@ -137,11 +137,12 @@ export default function HowItWorks() {
       const tl = gsap.timeline({
         defaults: { ease: "power2.inOut" },
         scrollTrigger: {
-          trigger: "[data-how-grid]",
-          start: "top 14%",
+          trigger: root.current,
+          start: "top top",
           end: "+=115%",
           scrub: 0.7,
           pin: true,
+          pinSpacing: true,
           anticipatePin: 1,
         },
       });
@@ -163,7 +164,7 @@ export default function HowItWorks() {
         // 3) Frame expands/fades as plate tilts isometric
         .to("[data-intro]", { opacity: 0, scale: 1.12, duration: 0.7 }, 0.95)
         // 4) Layers separate
-        .to(state, { spread: 62, duration: 1.1, onUpdate: apply }, 1.5)
+        .to(state, { spread: 48, duration: 1.1, onUpdate: apply }, 1.5)
         // 5) Cards / mobile labels appear
         .to("[data-layer-card]", { opacity: 1, duration: 0.7, stagger: 0.12 }, 2.0)
         .to("[data-mobile-labels], [data-mobile-mini]",
@@ -186,26 +187,26 @@ export default function HowItWorks() {
     <section
       ref={root}
       id="how"
-      className="relative mx-auto max-w-[1600px] scroll-mt-28 px-5 py-12 sm:px-12 sm:py-16 lg:px-24 lg:py-24"
+      className="relative mx-auto flex min-h-svh max-w-[1600px] scroll-mt-28 flex-col justify-center overflow-hidden px-5 pb-10 pt-24 sm:px-12 lg:h-svh lg:px-16 lg:pb-8 lg:pt-24 xl:px-24"
     >
       <p className="font-mono text-xs font-medium uppercase tracking-[0.24em] text-white/50" data-reveal>
         ( How It Works )
       </p>
       <h2
-        className="mt-6 max-w-3xl text-[2rem] font-medium leading-[1.04] tracking-[-0.02em] text-white sm:text-5xl lg:text-6xl"
+        className="mt-3 max-w-3xl text-[2rem] font-medium leading-[1.04] tracking-[-0.02em] text-white sm:text-4xl lg:text-5xl"
         data-split
       >
         Four Layers. Zero Missed Orders.
       </h2>
-      <p className="mt-6 max-w-2xl text-lg leading-relaxed text-white/55" data-reveal>
+      <p className="mt-3 hidden max-w-2xl text-base leading-relaxed text-white/55 sm:block" data-reveal>
         Every call and message travels up the stack on its own — you only
         see the summary at the top.
       </p>
 
-      <div data-how-grid className="relative mt-12 grid items-center gap-5 lg:mt-16 lg:grid-cols-[1fr_auto_1fr] lg:grid-rows-4 lg:gap-x-16 lg:gap-y-6">
+      <div data-how-grid className="relative mt-4 grid min-h-0 flex-1 items-center gap-4 lg:mt-2 lg:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] lg:grid-rows-[repeat(4,minmax(0,1fr))] lg:gap-x-12 lg:gap-y-3">
         {/* Pinned intro: logo outline fills, then becomes the top plate */}
         <div data-intro className="pointer-events-none absolute inset-0 z-20 flex flex-col items-center justify-center opacity-0" aria-hidden="true">
-          <div data-intro-frame className="relative flex h-56 w-56 items-center justify-center rounded-[28px] border border-white/25 bg-white/[0.04] shadow-[inset_0_1px_0_rgba(255,255,255,0.15),0_30px_80px_rgba(0,0,0,0.5)] backdrop-blur-xl sm:h-64 sm:w-64">
+          <div data-intro-frame className="relative flex h-48 w-48 items-center justify-center rounded-[28px] border border-white/25 bg-white/[0.04] shadow-[inset_0_1px_0_rgba(255,255,255,0.15),0_30px_80px_rgba(0,0,0,0.5)] backdrop-blur-xl sm:h-56 sm:w-56">
             <span className="absolute left-4 top-3 font-mono text-xs text-white/40">+</span>
             <span className="absolute right-4 top-3 font-mono text-xs text-white/40">+</span>
             <span className="absolute bottom-3 left-4 font-mono text-xs text-white/40">+</span>
@@ -230,7 +231,7 @@ export default function HowItWorks() {
               </g>
             </svg>
           </div>
-          <p className="mt-8 font-mono text-[11px] uppercase tracking-[0.34em] text-white/60">
+          <p className="mt-5 font-mono text-[11px] uppercase tracking-[0.34em] text-white/60">
             Scroll To Continue
           </p>
           <span className="mt-3 block h-8 w-px bg-gradient-to-b from-white/60 to-transparent" />
@@ -238,7 +239,7 @@ export default function HowItWorks() {
 
         {/* Isometric layered stack */}
         <div
-          className="relative mx-auto flex h-[380px] w-full max-w-[460px] items-center justify-start pl-1 sm:h-[460px] sm:justify-center lg:col-start-2 lg:row-span-4 lg:h-[620px] lg:w-[440px] lg:max-w-none lg:pl-0"
+          className="relative mx-auto flex h-[340px] w-full max-w-[460px] items-center justify-start pl-1 sm:h-[400px] sm:justify-center lg:col-start-2 lg:row-span-4 lg:h-full lg:max-h-[560px] lg:w-[400px] lg:max-w-none lg:pl-0"
           aria-hidden="true"
         >
           <div className="absolute h-72 w-72 rounded-full bg-violet-600/25 blur-[90px]" />
@@ -246,10 +247,10 @@ export default function HowItWorks() {
           <div className="how-float relative" style={{ perspective: "1300px" }}>
             <div
               data-stack
-              className="relative aspect-square w-[min(50vw,230px)] sm:w-[340px]"
+              className="relative aspect-square w-[min(50vw,220px)] sm:w-[300px] lg:w-[min(23vw,290px)]"
               style={
                 {
-                  "--spread": "62px",
+                  "--spread": "48px",
                   transformStyle: "preserve-3d",
                   transform: "rotateX(56deg) rotateZ(-45deg)",
                 } as React.CSSProperties
@@ -312,8 +313,8 @@ export default function HowItWorks() {
           <article
             key={layer.n}
             data-layer-card={layer.side}
-            className={`relative hidden rounded-2xl border border-white/15 lg:block bg-white/[0.05] p-6 shadow-[inset_0_1px_0_rgba(255,255,255,0.12),0_18px_40px_rgba(0,0,0,0.35)] backdrop-blur-xl transition duration-500 hover:border-white/30 sm:p-7 ${
-              layer.side === "left" ? "lg:col-start-1" : "lg:col-start-3"
+            className={`relative hidden max-h-full w-full max-w-[350px] self-center overflow-hidden rounded-2xl border border-white/15 lg:block bg-white/[0.05] p-5 shadow-[inset_0_1px_0_rgba(255,255,255,0.12),0_18px_40px_rgba(0,0,0,0.35)] backdrop-blur-xl transition duration-500 hover:border-white/30 ${
+              layer.side === "left" ? "lg:col-start-1 lg:justify-self-start" : "lg:col-start-3 lg:justify-self-end"
             } ${layer.row}`}
           >
             <div className="flex items-center justify-between gap-4">
@@ -324,10 +325,10 @@ export default function HowItWorks() {
                 {layer.title}
               </h3>
             </div>
-            <p className="mt-4 text-lg font-medium leading-snug text-white">
+            <p className="mt-3 text-base font-medium leading-snug text-white">
               {layer.bold}
             </p>
-            <p className="mt-2 text-sm leading-relaxed text-white/60">
+            <p className="mt-1.5 text-[13px] leading-relaxed text-white/60">
               {layer.body}
             </p>
           </article>
