@@ -17,6 +17,8 @@ const LAYERS = [
     pattern:
       "bg-[radial-gradient(circle,rgba(129,140,248,0.5)_1.2px,transparent_1.3px)] bg-[size:14px_14px]",
     glyph: "☎",
+    short: "Call / WhatsApp",
+    chipTop: "71%",
   },
   {
     n: "Layer 2",
@@ -30,6 +32,8 @@ const LAYERS = [
     pattern:
       "bg-[linear-gradient(rgba(167,139,250,0.35)_1px,transparent_1px),linear-gradient(90deg,rgba(167,139,250,0.35)_1px,transparent_1px)] bg-[size:22px_22px]",
     glyph: "✦",
+    short: "Agent Answers",
+    chipTop: "57%",
   },
   {
     n: "Layer 3",
@@ -43,6 +47,8 @@ const LAYERS = [
     pattern:
       "bg-[radial-gradient(circle,rgba(244,114,182,0.55)_1.6px,transparent_1.7px)] bg-[size:18px_18px]",
     glyph: "✓",
+    short: "Order Booked",
+    chipTop: "43%",
   },
   {
     n: "Layer 4",
@@ -55,6 +61,8 @@ const LAYERS = [
       "bg-[linear-gradient(135deg,rgba(255,255,255,0.94),rgba(203,213,225,0.9))]",
     pattern: "",
     glyph: "≡",
+    short: "Owner Summary",
+    chipTop: "29%",
   },
 ] as const;
 
@@ -186,7 +194,7 @@ export default function HowItWorks() {
       <div data-how-grid className="relative mt-12 grid items-center gap-5 lg:mt-16 lg:grid-cols-[1fr_auto_1fr] lg:grid-rows-4 lg:gap-x-16 lg:gap-y-6">
         {/* Isometric layered stack */}
         <div
-          className="relative mx-auto flex h-[400px] w-full max-w-[420px] items-center justify-center sm:h-[460px] lg:col-start-2 lg:row-span-4 lg:h-[620px] lg:w-[440px] lg:max-w-none"
+          className="relative mx-auto flex h-[380px] w-full max-w-[460px] items-center justify-start pl-1 sm:h-[460px] sm:justify-center lg:col-start-2 lg:row-span-4 lg:h-[620px] lg:w-[440px] lg:max-w-none lg:pl-0"
           aria-hidden="true"
         >
           <div className="absolute h-72 w-72 rounded-full bg-violet-600/25 blur-[90px]" />
@@ -194,7 +202,7 @@ export default function HowItWorks() {
           <div className="how-float relative" style={{ perspective: "1300px" }}>
             <div
               data-stack
-              className="relative aspect-square w-[min(58vw,300px)] sm:w-[340px]"
+              className="relative aspect-square w-[min(50vw,230px)] sm:w-[340px]"
               style={
                 {
                   "--spread": "62px",
@@ -236,6 +244,23 @@ export default function HowItWorks() {
               ))}
             </div>
           </div>
+
+        {/* Mobile: white label chips beside each plate, same screen */}
+        <div className="pointer-events-none absolute inset-0 lg:hidden" aria-hidden="true">
+          {LAYERS.map((layer) => (
+            <div
+              key={layer.n}
+              className="absolute right-0 flex -translate-y-1/2 items-center"
+              style={{ top: layer.chipTop }}
+            >
+              <span className="h-2 w-2 shrink-0 rounded-full bg-white shadow-[0_0_8px_rgba(255,255,255,0.95)]" />
+              <span className="h-px w-5 shrink-0 bg-white/50 sm:w-10" />
+              <span className="whitespace-nowrap rounded-sm bg-white px-2 py-1 font-mono text-[10px] font-bold uppercase tracking-[0.08em] text-black">
+                {layer.n} - {layer.short}
+              </span>
+            </div>
+          ))}
+        </div>
         </div>
 
         {/* Layer cards */}
@@ -243,7 +268,7 @@ export default function HowItWorks() {
           <article
             key={layer.n}
             data-layer-card={layer.side}
-            className={`relative rounded-2xl border border-white/15 bg-white/[0.05] p-6 shadow-[inset_0_1px_0_rgba(255,255,255,0.12),0_18px_40px_rgba(0,0,0,0.35)] backdrop-blur-xl transition duration-500 hover:border-white/30 sm:p-7 ${
+            className={`relative hidden rounded-2xl border border-white/15 lg:block bg-white/[0.05] p-6 shadow-[inset_0_1px_0_rgba(255,255,255,0.12),0_18px_40px_rgba(0,0,0,0.35)] backdrop-blur-xl transition duration-500 hover:border-white/30 sm:p-7 ${
               layer.side === "left" ? "lg:col-start-1" : "lg:col-start-3"
             } ${layer.row}`}
           >
@@ -263,6 +288,16 @@ export default function HowItWorks() {
             </p>
           </article>
         ))}
+
+        {/* Mobile: compact descriptions directly under labelled stack */}
+        <div className="grid grid-cols-2 gap-3 lg:hidden">
+          {LAYERS.map((layer) => (
+            <div key={layer.n} className="rounded-xl border border-white/15 bg-white/[0.05] p-3.5 backdrop-blur-xl">
+              <p className="font-mono text-[10px] font-bold uppercase tracking-[0.14em] text-white/50">{layer.n}</p>
+              <p className="mt-1.5 text-[13px] font-medium leading-snug text-white">{layer.bold}</p>
+            </div>
+          ))}
+        </div>
 
         {/* Measured connector lines: card edge -> plate tip (desktop) */}
         <svg
